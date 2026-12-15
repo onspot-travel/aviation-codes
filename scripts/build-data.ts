@@ -2,9 +2,13 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parse } from "csv-parse/sync";
 import { find } from "geo-tz/all";
 import countries from "i18n-iso-countries";
+import type { Airline } from "../src/types.js";
+import { parseDesignators, sameOperator } from "./airline-faa.js";
 import { processAirports } from "./airport-source.js";
+import { airlineAssignments } from "./current-airlines.js";
 import { pack, packFaa } from "./pack.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -76,23 +80,25 @@ async function download(url: string, expected?: string) {
   return { text: new TextDecoder("utf-8", { fatal: true }).decode(bytes), sha256 };
 }
 
-async function international() {
-  const repo = "davidmegginson/ourairports-data";
+async function snapshot(key: "airports" | "carriers", repo: string, path: string) {
   const revision = refresh
     ? JSON.parse(
-        (
-          await download(
-            `https://api.github.com/repos/${repo}/commits?path=airports.csv&per_page=1`
-          )
-        ).text
+        (await download(`https://api.github.com/repos/${repo}/commits?path=${path}&per_page=1`))
+          .text
       )[0].sha
-    : sources.airports.revision;
-  if (!/^[0-9a-f]{40}$/.test(revision)) throw new Error("Invalid airport revision");
+    : sources[key].revision;
+  if (!/^[0-9a-f]{40}$/.test(revision)) throw new Error(`Invalid revision for ${key}`);
   const data = await download(
-    `https://raw.githubusercontent.com/${repo}/${revision}/airports.csv`,
-    refresh ? undefined : sources.airports.sha256
+    `https://raw.githubusercontent.com/${repo}/${revision}/${path}`,
+    refresh ? undefined : sources[key].sha256
   );
-  const airports = processAirports(data.text, (lat, lon) => {
+  sources[key] = { revision, sha256: data.sha256 };
+  return data.text;
+}
+
+async function international() {
+  const csv = await snapshot("airports", "davidmegginson/ourairports-data", "airports.csv");
+  const airports = processAirports(csv, (lat, lon) => {
     const zones = find(lat, lon);
     if (zones.length === 1) return zones[0] as string;
     // Xinjiang airports use Beijing time. Sukhumi operates on Moscow time.
@@ -108,82 +114,86 @@ async function international() {
   });
   if (airports.iataSet.size < 9000 || airports.icaoSet.size < 10500)
     throw new Error("Unexpected airport coverage loss");
-  sources.airports = { revision, sha256: data.sha256 };
+
   return airports;
 }
 
-interface ProcessedAirline {
-  iata: string;
-  icao: string;
-  name: string;
-  callsign: string;
-  country: string; // ISO 3166-1 alpha-2
-  active: boolean;
-}
+type Details = Record<string, Pick<Airline, "country" | "callsign">>;
 
-function parseCSVLine(line: string): string[] {
-  const result: string[] = [];
-  let current = "";
-  let inQuotes = false;
-
-  for (let i = 0; i < line.length; i++) {
-    const char = line[i];
-    if (char === '"') {
-      inQuotes = !inQuotes;
-    } else if (char === "," && !inQuotes) {
-      result.push(current.trim());
-      current = "";
-    } else {
-      current += char;
-    }
+async function operatorDetails(carriers: Map<string, { name: string }>): Promise<Details> {
+  // The FAA HTML changes in place. Save just the fields used in this build.
+  const path = join(SRC_DATA_DIR, "airline-details.json");
+  if (!refresh) return JSON.parse(readFileSync(path, "utf8"));
+  const url = "https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html";
+  const { text, sha256 } = await download(url);
+  const operators = parseDesignators(text);
+  if (operators.size < 6000) throw new Error("Unexpected FAA designator count");
+  const details: Details = {};
+  for (const [code, carrier] of carriers) {
+    const row = operators.get(code);
+    if (row && sameOperator(carrier.name, row))
+      details[code] = { callsign: row.callsign, country: row.country };
   }
-  result.push(current.trim());
-
-  return result.map((field) =>
-    field === "\\N" || field === "" ? "" : field.replace(/^"|"$/g, "")
-  );
+  sources.designators = { url, sha256 };
+  return details;
 }
 
 async function processAirlines() {
-  const { text: data } = await download(
-    `https://raw.githubusercontent.com/jpatokal/openflights/${sources.airlines.revision}/data/airlines.dat`,
-    sources.airlines.sha256
-  );
-  const lines = data.trim().split("\n");
+  const [legacy, csv] = await Promise.all([
+    download(
+      `https://raw.githubusercontent.com/jpatokal/openflights/${sources.airlines.revision}/data/airlines.dat`,
+      sources.airlines.sha256
+    ),
+    snapshot("carriers", "opentraveldata/opentraveldata", "opentraveldata/optd_airlines.csv"),
+  ]);
+  if (refresh) sources.asOf = new Date().toISOString().slice(0, 10);
+  const { current, blocked } = airlineAssignments(csv, sources.asOf);
+  if (current.size < 750) throw new Error("Unexpected carrier coverage loss");
+  const details = await operatorDetails(current);
+  if (Object.keys(details).length < 600) throw new Error("Too few FAA carrier matches");
 
-  const byIata: Record<string, ProcessedAirline> = {};
-  const byIcao: Record<string, ProcessedAirline> = {};
-  const iataSet = new Set<string>();
-  const icaoSet = new Set<string>();
-
-  for (const line of lines) {
-    const fields = parseCSVLine(line);
-    if (fields.length < 8) continue;
-
-    const [, name, , iata, icao, callsign, country, active] = fields;
-    if (!icao && !iata) continue;
-
-    const airline: ProcessedAirline = {
-      iata: iata || "",
-      icao: icao || "",
+  const byIata: Record<string, Airline> = {},
+    byIcao: Record<string, Airline> = {};
+  // An old assignment may only supply a historical fallback. Prefer rows that
+  // were active in that snapshot when several records share a code.
+  for (const [, name, , i, c, callsign, country, status] of parse(legacy.text, {
+    skip_empty_lines: true,
+    trim: true,
+    cast: (s: string) => (s === "\\N" ? "" : s),
+  }) as string[][]) {
+    const iata = i && /^[A-Z0-9]{2}$/.test(i) && !blocked.has(i) ? i : "";
+    const icao = c && /^[A-Z]{3}$/.test(c) ? c : "";
+    if (!name || (!iata && !icao)) continue;
+    const record = {
       name,
+      iata,
+      icao,
       callsign: callsign || "",
-      country: getCountryCode(country),
-      active: active === "Y",
+      country: getCountryCode(country || ""),
+      active: false,
     };
-
-    if (iata && iata.length === 2) {
-      byIata[iata.toUpperCase()] = airline;
-      iataSet.add(iata.toUpperCase());
-    }
-    if (icao && icao.length === 3) {
-      byIcao[icao.toUpperCase()] = airline;
-      icaoSet.add(icao.toUpperCase());
-    }
+    if (iata && (!byIata[iata] || status === "Y")) byIata[iata] = record;
+    if (icao && (!byIcao[icao] || status === "Y")) byIcao[icao] = record;
   }
-
-  console.log(`Processed ${iataSet.size} IATA airline codes, ${icaoSet.size} ICAO airline codes`);
-  return { byIata, byIcao, iataSet, icaoSet };
+  for (const [icao, carrier] of current) {
+    const record = {
+      ...carrier,
+      country: details[icao]?.country ?? "",
+      callsign: details[icao]?.callsign ?? "",
+      active: true,
+    };
+    byIcao[icao] = record;
+    if (record.iata) byIata[record.iata] = record;
+  }
+  // Do not link a historical identifier to a new owner of its former partner.
+  for (const row of Object.values(byIata)) if (row.icao && byIcao[row.icao] !== row) row.icao = "";
+  for (const row of Object.values(byIcao)) if (row.iata && byIata[row.iata] !== row) row.iata = "";
+  const iataSet = new Set(Object.keys(byIata)),
+    icaoSet = new Set(Object.keys(byIcao));
+  console.log(
+    `Airlines: ${current.size} current ICAO, ${Object.keys(details).length} FAA matches, ${iataSet.size} IATA and ${icaoSet.size} ICAO including history`
+  );
+  return { byIata, byIcao, iataSet, icaoSet, details };
 }
 
 async function main() {
@@ -219,6 +229,10 @@ export const validIcaoAirlineCodes = new Set<string>(${JSON.stringify([...airlin
   writeFileSync(
     join(SRC_DATA_DIR, "faa.ts"),
     packFaa(JSON.parse(readFileSync(join(SRC_DATA_DIR, "faa.json"), "utf8")))
+  );
+  writeFileSync(
+    join(SRC_DATA_DIR, "airline-details.json"),
+    `${JSON.stringify(airlines.details, null, 2)}\n`
   );
   if (refresh) writeFileSync(sourcePath, `${JSON.stringify(sources, null, 2)}\n`);
   console.log(

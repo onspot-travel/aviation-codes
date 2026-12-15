@@ -14,7 +14,7 @@ Type-safe, tree-shakeable validation and lookup for IATA/ICAO airport and airlin
 - ESM and CommonJS dual exports
 - Validation-only module without airport or airline records
 - 9,000+ IATA, 11,500+ ICAO and 19,000+ FAA airport identifiers
-- 1,100+ IATA airline codes, 5,800+ ICAO airline codes
+- 1,000+ IATA and 5,900+ ICAO airline identifiers, including historical records
 
 ## Installation
 
@@ -40,6 +40,7 @@ airport.get("KJFK");    // Airport data
 // FAA identifiers. Use the explicit namespace for ambiguous three-letter codes.
 airport.get("I68");             // Warren County/John Lane Field, America/New_York
 airport.faa.get("LL10");        // Naper Aero Club
+airport.faa.getByIcao("KENW"); // FAA facility ENW
 airport.faa.get("I68")?.icao;   // "" (no assigned ICAO code)
 
 // Explicit IATA
@@ -66,9 +67,9 @@ airport.search("US", { limit: 5 });         // Limit results
 
 // Utilities
 airport.iata.codes();   // All IATA codes
-airport.iata.count();   // 6072
+airport.iata.count();   // 9051
 airport.icao.codes();   // All ICAO codes
-airport.icao.count();   // 7692
+airport.icao.count();   // 11583
 ```
 
 ### Airlines
@@ -104,9 +105,9 @@ airline.search("United", { limit: 5, activeOnly: true });
 
 // Utilities
 airline.iata.codes();   // All IATA codes
-airline.iata.count();   // 1118
+airline.iata.count();   // 1097
 airline.icao.codes();   // All ICAO codes
-airline.icao.count();   // 5852
+airline.icao.count();   // 5925
 ```
 
 ### Lightweight Validation
@@ -143,6 +144,8 @@ airline.icao.is("AAL");         // true
 | `airport.iata.codes()` | All IATA codes |
 | `airport.iata.count()` | Count of IATA codes |
 | `airport.icao.*` | Same methods for ICAO |
+| `airport.faa.*` | Same methods for US local identifiers |
+| `airport.faa.getByIcao(code)` | FAA record for an assigned ICAO alias |
 
 ### `airline`
 
@@ -192,12 +195,13 @@ type ParseResult<T> = { ok: true; data: T } | { ok: false };
 - [OurAirports](https://ourairports.com/data/) publishes a nightly public-domain CSV. Only explicit IATA and ICAO fields from non-closed facilities enter those indexes. The import excludes GPS and local identifiers from the ICAO namespace. Codes may be reassigned or retired. For example, Chişinău uses RMO and LUKK.
 - The [FAA NASR](https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/) registry supplies US location identifiers and published ICAO aliases on a 28-day cycle. Call `airport.faa.get("GCT")` for Guthrie County, Iowa. Automatic lookup resolves GCT to Grand Canyon Bar Ten, Arizona, by IATA precedence. A retired IATA code can also fall through to an unrelated FAA facility. Use `airport.iata.get(code)` for airline itineraries.
 - Time zones are derived from coordinates using geo-tz 8.1.11, timezone-boundary-builder and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Xinjiang airports use Beijing time and Sukhumi uses Moscow time. Unknown overlaps stop generation for review.
-- Airline data remains the [OpenFlights snapshot](https://github.com/jpatokal/openflights/blob/5d623a6969a1adee7961cf1c9a8a212c4a784713/data/airlines.dat) from 2017. Treat its active flag as historical.
-- An unavailable city or code is an empty string. Unknown elevation is represented by zero for compatibility. Search covers the IATA index. Look up other identifiers directly.
+- Airline names and assignments are adapted from [OpenTravelData contributors](https://github.com/opentraveldata/opentraveldata/blob/acf7edd527766d53ff5eb6a44f02a7be92608541/opentraveldata/optd_airlines.csv) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We filter by validity dates and operator type, normalize codes, and withhold unresolved shared IATA designators. We add callsigns and countries from [FAA JO 7340.2](https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html) when the ICAO identifier and operator name agree. Missing details are empty strings.
+- `active` means the carrier is listed for the snapshot date in OpenTravelData. It does not guarantee that flights are operating. We retain historical identifiers from [OpenFlights](https://github.com/jpatokal/openflights/blob/5d623a6969a1adee7961cf1c9a8a212c4a784713/data/airlines.dat) with `active: false`. Airline search includes ICAO-only records. Use `activeOnly: true` to limit results to current assignments.
+- An unavailable city or code is an empty string. Unknown elevation is represented by zero for compatibility. Airport search covers the IATA index. Look up other identifiers directly.
 
 ## Refreshing data
 
-The Thursday workflow compares the effective FAA cycle and the latest international snapshot against the current build. It tests the new data and opens a review PR with identifier changes. An open refresh PR takes precedence. Publishing a new npm version remains a separate step.
+The Thursday workflow compares the effective FAA cycle and the latest international airport and airline snapshots against the current build. It tests the new data and opens a review PR with identifier changes. An open refresh PR takes precedence. Publishing a new npm version remains a separate step.
 
 With Node 24, pnpm and Python 3.10 or later, run `pnpm install --frozen-lockfile` and then:
 

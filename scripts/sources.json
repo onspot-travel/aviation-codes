@@ -6,5 +6,14 @@
   "airlines": {
     "revision": "5d623a6969a1adee7961cf1c9a8a212c4a784713",
     "sha256": "39be1a432e8b04ebc12860c29281c974a9cb52169c82b2456a835d66ab1548a1"
+  },
+  "carriers": {
+    "revision": "acf7edd527766d53ff5eb6a44f02a7be92608541",
+    "sha256": "2714987c6818481b0dc433cb2bc8c31eb04900c4c88c5eeb8322ab113f7615b3"
+  },
+  "asOf": "2026-12-15",
+  "designators": {
+    "url": "https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html",
+    "sha256": "9f15de7484f4a8f3dc9bf6e085fdf8fa286fe992c47065cd183c0e79b8259f7b"
   }
 }

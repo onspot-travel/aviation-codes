@@ -78,3 +78,9 @@ it("prefers the FAA for digit-bearing LIDs in legacy ICAO data", () => {
   expect(airport.get("AMT")).toEqual(airport.iata.get("AMT"));
   expect(airport.faa.get("AMT")?.country).toBe("US");
 });
+
+it("returns the FAA facility by published ICAO alias only", () => {
+  expect(airport.faa.getByIcao("kenw")).toEqual(airport.faa.get("ENW"));
+  expect(airport.faa.getByIcao("KI68")).toBeUndefined();
+  expect(airport.faa.getByIcao("EGLL")).toBeUndefined();
+});

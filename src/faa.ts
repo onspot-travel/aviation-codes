@@ -39,6 +39,8 @@ export const faa = {
   isFormat: (code: string) => /^[a-z0-9]{3,4}$/i.test(code),
   is: byLid.is,
   get: byLid.get,
+  /** Resolve a published ICAO alias to the same FAA facility, without guessing a prefix. */
+  getByIcao: byFaaIcao.get,
   parse: (code: string): ParseResult<Airport> => {
     const data = byLid.get(code);
     return data ? { ok: true, data } : { ok: false };
