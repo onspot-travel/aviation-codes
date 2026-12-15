@@ -12,7 +12,7 @@ Type-safe, tree-shakeable validation and lookup for IATA/ICAO airport and airlin
 - Airport lookup tries IATA or ICAO first, then US FAA location identifiers
 - Tree-shakeable — import only what you need
 - ESM and CommonJS dual exports
-- Lightweight validation-only module (~50KB)
+- Validation-only module without airport or airline records
 - 6,000+ IATA airport codes, 7,600+ ICAO airport codes
 - 1,100+ IATA airline codes, 5,800+ ICAO airline codes
 
@@ -111,7 +111,7 @@ airline.icao.count();   // 5852
 
 ### Lightweight Validation
 
-Import only the validation module for smaller bundles (~50KB vs ~4MB):
+Import only the validation module for smaller bundles:
 
 ```typescript
 import { airport, airline } from "aviation-codes/validate";
@@ -208,4 +208,4 @@ MIT
 
 ### US airport data
 
-FAA location identifiers, facility names and positions come from the [FAA NASR airport registry](https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/2026-11-26). Time zones are derived with geo-tz 8.1.11 from timezone-boundary-builder and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL 1.0. Regenerate the snapshot with `scripts/build-faa-airports.py` and the FAA APT_BASE.csv file. Existing IATA and ICAO lookups keep precedence in automatic mode.
+FAA location identifiers, facility names and positions come from the [FAA NASR airport registry](https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/2026-11-26). Time zones are derived with geo-tz 8.1.11 from timezone-boundary-builder and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL 1.0. Regenerate the snapshot with `scripts/build-faa-airports.py` and the FAA APT_BASE.csv file. Automatic lookup keeps IATA and four-letter ICAO precedence. Codes containing digits use FAA data first, including local identifiers in the legacy ICAO column.

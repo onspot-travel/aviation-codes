@@ -71,3 +71,10 @@ it("fills missing timezones only for matching ICAO identities", () => {
   expect(airport.faa.get("ENW")?.iata).toBe("ENW");
   expect(airport.faa.get("MO59")?.city).toBe("Lee's Summit");
 });
+
+it("prefers the FAA for digit-bearing LIDs in legacy ICAO data", () => {
+  expect(airport.get("5NC2")).toEqual(airport.faa.get("5NC2"));
+  expect(airport.get("5NC2")?.name).toBe("Sugar Valley");
+  expect(airport.get("AMT")).toEqual(airport.iata.get("AMT"));
+  expect(airport.faa.get("AMT")?.country).toBe("US");
+});

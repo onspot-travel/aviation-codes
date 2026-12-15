@@ -91,7 +91,11 @@ function is(code: string): boolean {
 function get(code: string): Airport | undefined {
   const len = code.length;
   if (len === 3) return iata.get(code) ?? faa.get(code);
-  if (len === 4) return icao.get(code) ?? faa.get(code);
+  if (len === 4) {
+    // OpenFlights places some four-character FAA LIDs in its ICAO column.
+    if (/\d/.test(code)) return faa.get(code) ?? icao.get(code);
+    return icao.get(code) ?? faa.get(code);
+  }
   return undefined;
 }
 
