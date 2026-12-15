@@ -28,7 +28,7 @@ with open(sys.argv[1], encoding="latin1", newline="") as source:
         rows[lid] = [row["ICAO_ID"], name, re.sub(r"'S\b", "'s", row["CITY"].title()), float(row["LAT_DECIMAL"]),
                      float(row["LONG_DECIMAL"]), float(row["ELEV"]), country]
 zones = subprocess.check_output(["node", "-e", """
-const {find} = require("geo-tz");
+const {find} = require("geo-tz/all");
 const rows = JSON.parse(require("fs").readFileSync(0, "utf8"));
 console.log(JSON.stringify(rows.map(([, , , lat, lng]) => {
   const zones = find(lat, lng);

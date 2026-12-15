@@ -21,3 +21,15 @@ it("distinguishes GCT in Arizona from the Iowa FAA identifier", () => {
   expect(airport.faa.get("GCT")?.name).toContain("Guthrie");
   expect(airport.faa.get("GCT")?.timezone).toBe("America/Chicago");
 });
+
+it("keeps the explicit namespace for an airport code that now resolves to FAA only", () => {
+  expect(airport.iata.get("ETH")).toBeUndefined();
+  expect(airport.faa.get("ETH")?.city).toBe("Wheaton");
+  expect(airport.get("ETH")).toEqual(airport.faa.get("ETH"));
+});
+
+it.each(["AWK", "MDY", "STT", "GSN"])("keeps matching US territory time zones for %s", (lid) => {
+  const point = airport.faa.get(lid);
+  expect(point?.icao).toBeTruthy();
+  expect(airport.icao.get(point?.icao ?? "")?.timezone).toBe(point?.timezone);
+});

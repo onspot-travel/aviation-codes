@@ -32,3 +32,22 @@ for (const key of ["iata", "icao", "faa"]) {
     if (codes.length) console.log(`    ${codes.join(" ")}`);
   }
 }
+
+// A retired IATA can expose an unrelated local identifier, or a new assignment can mask it.
+const switches = [];
+function kind(api, code) {
+  if (api.iata.is(code)) return "IATA";
+  if (/\d/.test(code) && api.faa?.is(code)) return "FAA";
+  if (api.icao.is(code)) return "ICAO";
+  return api.faa?.is(code) ? "FAA" : null;
+}
+for (const code of new Set([
+  ...(previous.airport.faa?.codes() ?? []),
+  ...current.airport.faa.codes(),
+])) {
+  const from = kind(previous.airport, code);
+  const to = kind(current.airport, code);
+  if (from && to && from !== to) switches.push(`${code} (${from} → ${to})`);
+}
+console.log(`## Automatic lookup namespace changes (${switches.length})\n`);
+if (switches.length) console.log(`    ${switches.sort().join(", ")}`);
