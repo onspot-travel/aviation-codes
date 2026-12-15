@@ -1,7 +1,11 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { find } from "geo-tz/all";
 import countries from "i18n-iso-countries";
+import { processAirports } from "./airport-source.js";
+import { pack, packFaa } from "./pack.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SRC_DATA_DIR = join(__dirname, "..", "src", "data");
@@ -59,21 +63,53 @@ function getCountryCode(countryName: string): string {
   return countries.getAlpha2Code(countryName, "en") || "";
 }
 
-const AIRPORTS_URL =
-  "https://raw.githubusercontent.com/jpatokal/openflights/master/data/airports.dat";
-const AIRLINES_URL =
-  "https://raw.githubusercontent.com/jpatokal/openflights/master/data/airlines.dat";
+const sourcePath = join(__dirname, "sources.json");
+const sources = JSON.parse(readFileSync(sourcePath, "utf8"));
+const refresh = process.argv.includes("--refresh");
 
-interface ProcessedAirport {
-  iata: string;
-  icao: string;
-  name: string;
-  city: string;
-  country: string; // ISO 3166-1 alpha-2
-  latitude: number;
-  longitude: number;
-  elevation: number;
-  timezone: string;
+async function download(url: string, expected?: string) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(90000) });
+  if (!response.ok) throw new Error(`Failed to fetch ${url}: ${response.status}`);
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  if (expected && expected !== sha256) throw new Error(`Snapshot mismatch for ${url}`);
+  return { text: new TextDecoder("utf-8", { fatal: true }).decode(bytes), sha256 };
+}
+
+async function international() {
+  const repo = "davidmegginson/ourairports-data";
+  const revision = refresh
+    ? JSON.parse(
+        (
+          await download(
+            `https://api.github.com/repos/${repo}/commits?path=airports.csv&per_page=1`
+          )
+        ).text
+      )[0].sha
+    : sources.airports.revision;
+  if (!/^[0-9a-f]{40}$/.test(revision)) throw new Error("Invalid airport revision");
+  const data = await download(
+    `https://raw.githubusercontent.com/${repo}/${revision}/airports.csv`,
+    refresh ? undefined : sources.airports.sha256
+  );
+  const airports = processAirports(data.text, (lat, lon) => {
+    const zones = find(lat, lon);
+    if (zones.length === 1) return zones[0] as string;
+    // Xinjiang airports use Beijing time. Sukhumi operates on Moscow time.
+    const pair = zones.sort().join(",");
+    if (pair === "Asia/Shanghai,Asia/Urumqi") return "Asia/Shanghai";
+    if (
+      pair === "Asia/Tbilisi,Europe/Moscow" &&
+      Math.abs(lat - 42.86) < 0.1 &&
+      Math.abs(lon - 41.13) < 0.1
+    )
+      return "Europe/Moscow";
+    throw new Error(`Review time zones at ${lat},${lon}: ${pair}`);
+  });
+  if (airports.iataSet.size < 9000 || airports.icaoSet.size < 10500)
+    throw new Error("Unexpected airport coverage loss");
+  sources.airports = { revision, sha256: data.sha256 };
+  return airports;
 }
 
 interface ProcessedAirline {
@@ -108,58 +144,11 @@ function parseCSVLine(line: string): string[] {
   );
 }
 
-async function fetchData(url: string): Promise<string> {
-  console.log(`Fetching: ${url}`);
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`Failed to fetch ${url}: ${response.statusText}`);
-  return response.text();
-}
-
-async function processAirports() {
-  const data = await fetchData(AIRPORTS_URL);
-  const lines = data.trim().split("\n");
-
-  const byIata: Record<string, ProcessedAirport> = {};
-  const byIcao: Record<string, ProcessedAirport> = {};
-  const iataSet = new Set<string>();
-  const icaoSet = new Set<string>();
-
-  for (const line of lines) {
-    const fields = parseCSVLine(line);
-    if (fields.length < 14) continue;
-
-    const [, name, city, country, iata, icao, latitude, longitude, altitude, , , tzDatabase] =
-      fields;
-    if (!icao && !iata) continue;
-
-    const airport: ProcessedAirport = {
-      iata: iata || "",
-      icao: icao || "",
-      name,
-      city,
-      country: getCountryCode(country),
-      latitude: parseFloat(latitude) || 0,
-      longitude: parseFloat(longitude) || 0,
-      elevation: parseFloat(altitude) || 0,
-      timezone: tzDatabase || "",
-    };
-
-    if (iata && iata.length === 3) {
-      byIata[iata.toUpperCase()] = airport;
-      iataSet.add(iata.toUpperCase());
-    }
-    if (icao && icao.length === 4) {
-      byIcao[icao.toUpperCase()] = airport;
-      icaoSet.add(icao.toUpperCase());
-    }
-  }
-
-  console.log(`Processed ${iataSet.size} IATA airport codes, ${icaoSet.size} ICAO airport codes`);
-  return { byIata, byIcao, iataSet, icaoSet };
-}
-
 async function processAirlines() {
-  const data = await fetchData(AIRLINES_URL);
+  const { text: data } = await download(
+    `https://raw.githubusercontent.com/jpatokal/openflights/${sources.airlines.revision}/data/airlines.dat`,
+    sources.airlines.sha256
+  );
   const lines = data.trim().split("\n");
 
   const byIata: Record<string, ProcessedAirline> = {};
@@ -201,12 +190,8 @@ async function main() {
   console.log("Building aviation data...\n");
   mkdirSync(SRC_DATA_DIR, { recursive: true });
 
-  const [airports, airlines] = await Promise.all([processAirports(), processAirlines()]);
+  const [airports, airlines] = await Promise.all([international(), processAirlines()]);
 
-  // KEY INSIGHT: Separate validation codes from full data for tree-shaking
-  // Users who only validate don't need to download full airport/airline objects
-
-  // 1. Airport codes only (tiny ~50KB) - for validation
   writeFileSync(
     join(SRC_DATA_DIR, "airport-codes.ts"),
     `// Auto-generated - DO NOT EDIT
@@ -215,7 +200,6 @@ export const validIcaoAirportCodes = new Set<string>(${JSON.stringify([...airpor
 `
   );
 
-  // 2. Airline codes only (tiny ~100KB) - for validation
   writeFileSync(
     join(SRC_DATA_DIR, "airline-codes.ts"),
     `// Auto-generated - DO NOT EDIT
@@ -224,34 +208,22 @@ export const validIcaoAirlineCodes = new Set<string>(${JSON.stringify([...airlin
 `
   );
 
-  // 3. Full airport data (large ~1MB) - for lookup
   writeFileSync(
     join(SRC_DATA_DIR, "airports.ts"),
-    `// Auto-generated - DO NOT EDIT
-import type { Airport } from "../types.js";
-export { validIataAirportCodes, validIcaoAirportCodes } from "./airport-codes.js";
-export const airportsByIata: Record<string, Airport> = ${JSON.stringify(airports.byIata)};
-export const airportsByIcao: Record<string, Airport> = ${JSON.stringify(airports.byIcao)};
-`
+    pack(airports.byIata, airports.byIcao, "airports")
   );
-
-  // 4. Full airline data (large ~4MB) - for lookup
   writeFileSync(
     join(SRC_DATA_DIR, "airlines.ts"),
-    `// Auto-generated - DO NOT EDIT
-import type { Airline } from "../types.js";
-export { validIataAirlineCodes, validIcaoAirlineCodes } from "./airline-codes.js";
-export const airlinesByIata: Record<string, Airline> = ${JSON.stringify(airlines.byIata)};
-export const airlinesByIcao: Record<string, Airline> = ${JSON.stringify(airlines.byIcao)};
-`
+    pack(airlines.byIata, airlines.byIcao, "airlines")
   );
-
-  console.log("\nWrote:");
-  console.log("  src/data/airport-codes.ts (validation only - small)");
-  console.log("  src/data/airline-codes.ts (validation only - small)");
-  console.log("  src/data/airports.ts (full data - large)");
-  console.log("  src/data/airlines.ts (full data - large)");
-  console.log("\nDone!");
+  writeFileSync(
+    join(SRC_DATA_DIR, "faa.ts"),
+    packFaa(JSON.parse(readFileSync(join(SRC_DATA_DIR, "faa.json"), "utf8")))
+  );
+  if (refresh) writeFileSync(sourcePath, `${JSON.stringify(sources, null, 2)}\n`);
+  console.log(
+    `Generated ${airports.iataSet.size} IATA and ${airports.icaoSet.size} ICAO codes before FAA aliases`
+  );
 }
 
 main().catch((err) => {

@@ -13,5 +13,5 @@ export default defineConfig({
   splitting: true,
   treeshake: true,
   minify: false,
-  sourcemap: true,
+  sourcemap: false,
 });

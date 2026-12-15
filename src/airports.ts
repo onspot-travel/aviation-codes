@@ -1,10 +1,4 @@
-import {
-  airportsByIata,
-  airportsByIcao,
-  validIataAirportCodes,
-  validIcaoAirportCodes,
-} from "./data/airports.js";
-import { byFaaIcao, faa } from "./faa.js";
+import { airportsByIata, airportsByIcao, byFaaIcao, faa } from "./faa.js";
 import type { Airport, ParseResult } from "./types.js";
 
 function withTimezone(row: Airport | undefined): Airport | undefined {
@@ -20,51 +14,53 @@ const iata = {
   isFormat: (code: string): boolean => /^[A-Z]{3}$/i.test(code),
 
   /** Check if code exists in database */
-  is: (code: string): boolean => validIataAirportCodes.has(code.toUpperCase()),
+  is: (code: string): boolean => airportsByIata.is(code),
 
   /** Get airport data or undefined */
-  get: (code: string): Airport | undefined => withTimezone(airportsByIata[code.toUpperCase()]),
+  get: (code: string): Airport | undefined => withTimezone(airportsByIata.get(code)),
 
   /** Parse and validate, returning result object */
   parse: (code: string): ParseResult<Airport> => {
-    const normalized = code.toUpperCase();
-    const data = withTimezone(airportsByIata[normalized]);
+    const data = iata.get(code);
     return data ? { ok: true, data } : { ok: false };
   },
 
   /** All IATA codes */
-  codes: (): string[] => [...validIataAirportCodes],
+  codes: (): string[] => airportsByIata.codes(),
 
   /** Count of IATA codes */
-  count: (): number => validIataAirportCodes.size,
+  count: (): number => airportsByIata.count(),
 };
 
 // ─── ICAO Namespace ─────────────────────────────────────────────────────────
 
-const icaoCodes = new Set([...validIcaoAirportCodes, ...byFaaIcao.keys()]);
+let allIcao: string[] | undefined;
+function icaoCodes(): string[] {
+  allIcao ??= [...new Set([...airportsByIcao.codes(), ...byFaaIcao.sourceKeys()])];
+  return allIcao;
+}
 const icao = {
   /** Check if code matches ICAO format (4 letters, no database lookup) */
   isFormat: (code: string): boolean => /^[A-Z]{4}$/i.test(code),
 
   /** Check if code exists in database */
-  is: (code: string): boolean => icaoCodes.has(code.toUpperCase()),
+  is: (code: string): boolean => airportsByIcao.is(code) || byFaaIcao.is(code),
 
   /** Get airport data or undefined */
   get: (code: string): Airport | undefined =>
-    withTimezone(airportsByIcao[code.toUpperCase()]) ?? byFaaIcao.get(code.toUpperCase()),
+    withTimezone(airportsByIcao.get(code)) ?? byFaaIcao.get(code),
 
   /** Parse and validate, returning result object */
   parse: (code: string): ParseResult<Airport> => {
-    const normalized = code.toUpperCase();
-    const data = withTimezone(airportsByIcao[normalized]) ?? byFaaIcao.get(normalized);
+    const data = icao.get(code);
     return data ? { ok: true, data } : { ok: false };
   },
 
   /** All ICAO codes */
-  codes: (): string[] => [...icaoCodes],
+  codes: (): string[] => [...icaoCodes()],
 
   /** Count of ICAO codes */
-  count: (): number => icaoCodes.size,
+  count: (): number => icaoCodes().length,
 };
 
 // ─── Auto-detect Functions ──────────────────────────────────────────────────
@@ -92,7 +88,6 @@ function get(code: string): Airport | undefined {
   const len = code.length;
   if (len === 3) return iata.get(code) ?? faa.get(code);
   if (len === 4) {
-    // OpenFlights places some four-character FAA LIDs in its ICAO column.
     if (/\d/.test(code)) return faa.get(code) ?? icao.get(code);
     return icao.get(code) ?? faa.get(code);
   }
@@ -119,22 +114,17 @@ function parse(code: string): ParseResult<Airport> {
 function search(query: string, options: { limit?: number } = {}): Airport[] {
   const { limit = 10 } = options;
   const q = query.toLowerCase();
-  const results: Airport[] = [];
-
-  for (const a of Object.values(airportsByIata)) {
-    if (results.length >= limit) break;
-    if (
-      a.name.toLowerCase().includes(q) ||
-      a.city.toLowerCase().includes(q) ||
-      a.country.toLowerCase().includes(q) ||
-      a.iata.toLowerCase() === q ||
-      a.icao.toLowerCase() === q
-    ) {
-      results.push(withTimezone(a) ?? a);
-    }
-  }
-
-  return results;
+  return airportsByIata
+    .search(limit, (a) => {
+      return (
+        a.name.toLowerCase().includes(q) ||
+        a.city.toLowerCase().includes(q) ||
+        a.country.toLowerCase().includes(q) ||
+        a.iata.toLowerCase() === q ||
+        a.icao.toLowerCase() === q
+      );
+    })
+    .map((a) => withTimezone(a) ?? a);
 }
 
 // ─── Export ─────────────────────────────────────────────────────────────────

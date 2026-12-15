@@ -1,0 +1,23 @@
+import { expect, it } from "vitest";
+import { airport } from "../src/index.js";
+import { airport as validate } from "../src/validate.js";
+
+it.each([
+  ["NMI", "VANM", "Asia/Kolkata"],
+  ["GOX", "VOGA", "Asia/Kolkata"],
+  ["TQO", "MMTL", "America/Cancun"],
+  ["TFU", "ZUTF", "Asia/Shanghai"],
+  ["SAI", "VDSA", "Asia/Phnom_Penh"],
+  ["RMO", "LUKK", "Europe/Chisinau"],
+])("resolves %s and %s consistently in both entries", (iata, icao, timezone) => {
+  expect(airport.iata.get(iata)).toMatchObject({ iata, icao, timezone });
+  expect(airport.get(icao.toLowerCase())).toEqual(airport.get(iata));
+  expect(validate.iata.is(iata)).toBe(true);
+  expect(validate.icao.is(icao)).toBe(true);
+});
+
+it("distinguishes GCT in Arizona from the Iowa FAA identifier", () => {
+  expect(airport.get("GCT")?.name).toContain("Grand Canyon");
+  expect(airport.faa.get("GCT")?.name).toContain("Guthrie");
+  expect(airport.faa.get("GCT")?.timezone).toBe("America/Chicago");
+});
