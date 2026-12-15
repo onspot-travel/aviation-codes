@@ -16,6 +16,7 @@
 
 import { validIataAirlineCodes, validIcaoAirlineCodes } from "./data/airline-codes.js";
 import { validIataAirportCodes, validIcaoAirportCodes } from "./data/airport-codes.js";
+import { faaCodes, faaIcao } from "./faa-codes.js";
 
 // ─── Airport Validation ─────────────────────────────────────────────────────
 
@@ -26,17 +27,19 @@ const airportIata = {
 
 const airportIcao = {
   isFormat: (code: string): boolean => /^[A-Z]{4}$/i.test(code),
-  is: (code: string): boolean => validIcaoAirportCodes.has(code.toUpperCase()),
+  is: (code: string): boolean =>
+    validIcaoAirportCodes.has(code.toUpperCase()) || faaIcao.has(code.toUpperCase()),
 };
 
 export const airport = {
-  /** Check if valid (auto-detects IATA/ICAO by length) */
+  /** Check if valid (IATA/ICAO first, then FAA) */
   is: (code: string): boolean => {
     const len = code.length;
-    if (len === 3) return airportIata.is(code);
-    if (len === 4) return airportIcao.is(code);
+    if (len === 3) return airportIata.is(code) || faaCodes.is(code);
+    if (len === 4) return airportIcao.is(code) || faaCodes.is(code);
     return false;
   },
+  faa: faaCodes,
   iata: airportIata,
   icao: airportIcao,
 };
@@ -54,7 +57,7 @@ const airlineIcao = {
 };
 
 export const airline = {
-  /** Check if valid (auto-detects IATA/ICAO by length) */
+  /** Check if valid (IATA/ICAO first, then FAA) */
   is: (code: string): boolean => {
     const len = code.length;
     if (len === 2) return airlineIata.is(code);
