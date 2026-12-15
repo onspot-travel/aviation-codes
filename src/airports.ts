@@ -7,6 +7,12 @@ import {
 import { byFaaIcao, faa } from "./faa.js";
 import type { Airport, ParseResult } from "./types.js";
 
+function withTimezone(row: Airport | undefined): Airport | undefined {
+  if (!row || row.timezone || !row.icao) return row;
+  const match = byFaaIcao.get(row.icao);
+  return match ? { ...row, timezone: match.timezone } : row;
+}
+
 // ─── IATA Namespace ─────────────────────────────────────────────────────────
 
 const iata = {
@@ -17,12 +23,12 @@ const iata = {
   is: (code: string): boolean => validIataAirportCodes.has(code.toUpperCase()),
 
   /** Get airport data or undefined */
-  get: (code: string): Airport | undefined => airportsByIata[code.toUpperCase()],
+  get: (code: string): Airport | undefined => withTimezone(airportsByIata[code.toUpperCase()]),
 
   /** Parse and validate, returning result object */
   parse: (code: string): ParseResult<Airport> => {
     const normalized = code.toUpperCase();
-    const data = airportsByIata[normalized];
+    const data = withTimezone(airportsByIata[normalized]);
     return data ? { ok: true, data } : { ok: false };
   },
 
@@ -45,12 +51,12 @@ const icao = {
 
   /** Get airport data or undefined */
   get: (code: string): Airport | undefined =>
-    airportsByIcao[code.toUpperCase()] ?? byFaaIcao.get(code.toUpperCase()),
+    withTimezone(airportsByIcao[code.toUpperCase()]) ?? byFaaIcao.get(code.toUpperCase()),
 
   /** Parse and validate, returning result object */
   parse: (code: string): ParseResult<Airport> => {
     const normalized = code.toUpperCase();
-    const data = airportsByIcao[normalized] ?? byFaaIcao.get(normalized);
+    const data = withTimezone(airportsByIcao[normalized]) ?? byFaaIcao.get(normalized);
     return data ? { ok: true, data } : { ok: false };
   },
 
@@ -120,7 +126,7 @@ function search(query: string, options: { limit?: number } = {}): Airport[] {
       a.iata.toLowerCase() === q ||
       a.icao.toLowerCase() === q
     ) {
-      results.push(a);
+      results.push(withTimezone(a) ?? a);
     }
   }
 

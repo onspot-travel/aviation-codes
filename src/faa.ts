@@ -1,3 +1,4 @@
+import { airportsByIcao } from "./data/airports.js";
 import rows from "./data/faa.json";
 import { faaCodes } from "./faa-codes.js";
 import type { Airport, ParseResult } from "./types.js";
@@ -17,7 +18,7 @@ for (const [
 ] of rows as [string, string, string, string, number, number, number, string, string?][]) {
   const data = {
     icao,
-    iata: "",
+    iata: icao ? (airportsByIcao[icao]?.iata ?? "") : "",
     name,
     city,
     country,

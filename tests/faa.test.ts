@@ -60,3 +60,14 @@ it("keeps possessives lowercase and O'Hare intact", () => {
   expect(airport.faa.get("02ME")?.name).toBe("Nadeau's Airfield");
   expect(airport.faa.get("ORD")?.name).toContain("O'Hare");
 });
+
+it("fills missing timezones only for matching ICAO identities", () => {
+  const zone = airport.faa.get("AID")?.timezone;
+  expect(zone).toBeTruthy();
+  expect(airport.get("AID")?.timezone).toBe(zone);
+  expect(airport.icao.get("KAID")?.timezone).toBe(zone);
+  expect(airport.iata.parse("AID")).toEqual({ ok: true, data: airport.get("AID") });
+  expect(airport.icao.parse("KAID")).toEqual({ ok: true, data: airport.get("KAID") });
+  expect(airport.faa.get("ENW")?.iata).toBe("ENW");
+  expect(airport.faa.get("MO59")?.city).toBe("Lee's Summit");
+});
