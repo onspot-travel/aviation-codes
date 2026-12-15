@@ -1,7 +1,6 @@
 /**
  * Lightweight validation-only module.
  * Import from here when you only need to validate codes, not look up data.
- * Bundle size: ~50KB vs ~4MB for full library.
  *
  * @example
  * ```ts

@@ -44,6 +44,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - run: pnpm typecheck
+      - run: pnpm exec tsc --noEmit --moduleResolution bundler --module esnext --target es2022 --strict --skipLibCheck scripts/*.ts
+      - run: python3 -B -m unittest discover -s tests -p 'test_refresh_faa.py'
 
   test:
     name: Test (Node ${{ matrix.node }})

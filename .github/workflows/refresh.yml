@@ -1,0 +1,55 @@
+name: Refresh airport data
+on:
+  schedule:
+    - cron: "41 8 * * 4"
+  workflow_dispatch:
+
+concurrency: refresh-airports
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Refresh the effective FAA cycle and the international snapshot
+        run: |
+          pnpm build
+          mv dist "$RUNNER_TEMP/previous"
+          python3 -B -m unittest discover -s tests -p 'test_refresh_faa.py'
+          python3 scripts/refresh-faa.py
+          pnpm build:data --refresh
+          pnpm lint
+          pnpm typecheck
+          pnpm test:run
+          pnpm build
+          pnpm size
+          node scripts/changes.mjs "$RUNNER_TEMP/previous" > "$RUNNER_TEMP/changes.md"
+          cat "$RUNNER_TEMP/changes.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Propose data changes for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add src/data scripts/sources.json scripts/faa-source.json
+          git diff --cached --quiet -- src/data && exit 0
+          pending=$(gh pr list --state open --limit 100 --json headRefName,url --jq '[.[] | select(.headRefName | startswith("automation/airports-"))][0].url // empty')
+          if [ -n "$pending" ]; then
+            echo "::warning::Pending airport refresh needs review $pending"
+            exit 0
+          fi
+          git switch -c "automation/airports-$GITHUB_RUN_ID"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh airport identifiers and time zones"
+          git push -u origin HEAD
+          gh pr create --base master --title "Refresh airport identifiers and time zones" --body-file "$RUNNER_TEMP/changes.md"

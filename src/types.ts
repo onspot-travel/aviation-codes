@@ -24,7 +24,7 @@ export type ICAOAirlineCode = string & { readonly __brand: "ICAOAirlineCode" };
 export type Airport = {
   /** IATA 3-letter code (may be empty for smaller airports) */
   iata: string;
-  /** ICAO 4-letter code, empty for FAA-only facilities */
+  /** ICAO 4-letter code, empty when unassigned */
   icao: string;
   /** Airport name */
   name: string;
@@ -36,7 +36,7 @@ export type Airport = {
   latitude: number;
   /** Longitude in decimal degrees (-180 to 180) */
   longitude: number;
-  /** Elevation in feet above sea level */
+  /** Elevation in feet above sea level, or zero if unavailable */
   elevation: number;
   /** IANA timezone identifier (e.g., "America/Los_Angeles") */
   timezone: string;

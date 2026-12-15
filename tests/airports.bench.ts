@@ -1,43 +1,40 @@
 import { bench, describe } from "vitest";
-import {
-  getAirportByIata,
-  getAirportByIcao,
-  isValidIataAirport,
-  isValidIcaoAirport,
-  searchAirports,
-  validateIataAirport,
-} from "../src/airports.js";
+import { airport } from "../src/airports.js";
 
-describe("Airport validation benchmarks", () => {
-  bench("isValidIataAirport - valid code", () => {
-    isValidIataAirport("LAX");
+describe("Airport validation and lookup", () => {
+  bench("IATA hit", () => {
+    airport.iata.is("LAX");
   });
 
-  bench("isValidIataAirport - invalid code", () => {
-    isValidIataAirport("XXX");
+  bench("IATA miss", () => {
+    airport.iata.is("---");
   });
 
-  bench("isValidIcaoAirport - valid code", () => {
-    isValidIcaoAirport("KLAX");
+  bench("ICAO hit", () => {
+    airport.icao.is("KLAX");
   });
 
-  bench("validateIataAirport - valid code", () => {
-    validateIataAirport("JFK");
+  bench("Parse IATA", () => {
+    airport.iata.parse("JFK");
   });
 
-  bench("getAirportByIata", () => {
-    getAirportByIata("SFO");
+  bench("Get by IATA", () => {
+    airport.iata.get("SFO");
   });
 
-  bench("getAirportByIcao", () => {
-    getAirportByIcao("EGLL");
+  bench("Get by ICAO", () => {
+    airport.icao.get("EGLL");
   });
 
-  bench("searchAirports - city name", () => {
-    searchAirports("New York", { limit: 5 });
+  bench("Get by FAA location identifier", () => {
+    airport.faa.get("I68");
   });
 
-  bench("searchAirports - partial match", () => {
-    searchAirports("International", { limit: 10 });
+  bench("Search by city", () => {
+    airport.search("New York", { limit: 5 });
+  });
+
+  bench("Search by partial name", () => {
+    airport.search("International", { limit: 10 });
   });
 });

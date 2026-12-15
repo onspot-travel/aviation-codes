@@ -1,0 +1,10 @@
+{
+  "airports": {
+    "revision": "b7e947c592a80ece8706de53e3c7d892b201593e",
+    "sha256": "e6939b1ccde0e11bd577429408457b33a5cb874c51a09d78efebf0b3c6530fed"
+  },
+  "airlines": {
+    "revision": "5d623a6969a1adee7961cf1c9a8a212c4a784713",
+    "sha256": "39be1a432e8b04ebc12860c29281c974a9cb52169c82b2456a835d66ab1548a1"
+  }
+}

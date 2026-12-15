@@ -13,7 +13,7 @@ Type-safe, tree-shakeable validation and lookup for IATA/ICAO airport and airlin
 - Tree-shakeable — import only what you need
 - ESM and CommonJS dual exports
 - Validation-only module without airport or airline records
-- 6,000+ IATA airport codes, 7,600+ ICAO airport codes
+- 9,000+ IATA, 11,500+ ICAO and 19,000+ FAA airport identifiers
 - 1,100+ IATA airline codes, 5,800+ ICAO airline codes
 
 ## Installation
@@ -31,7 +31,7 @@ pnpm add aviation-codes
 ```typescript
 import { airport } from "aviation-codes";
 
-// Auto-detect by length (3=IATA, 4=ICAO)
+// Prefer IATA and ICAO, then try FAA
 airport.is("LAX");      // true
 airport.is("KLAX");     // true
 airport.get("JFK");     // Airport data
@@ -187,25 +187,31 @@ type Airline = {
 type ParseResult<T> = { ok: true; data: T } | { ok: false };
 ```
 
-## Data Sources
+## Data sources and compatibility
 
-- Airport data: [OpenFlights airports.dat](https://github.com/jpatokal/openflights/blob/master/data/airports.dat)
-- Airline data: [OpenFlights airlines.dat](https://github.com/jpatokal/openflights/blob/master/data/airlines.dat)
+- [OurAirports](https://ourairports.com/data/) publishes a nightly public-domain CSV. Only explicit IATA and ICAO fields from non-closed facilities enter those indexes. The import excludes GPS and local identifiers from the ICAO namespace. Codes may be reassigned or retired. For example, Chişinău uses RMO and LUKK.
+- The [FAA NASR](https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/) registry supplies US location identifiers and published ICAO aliases on a 28-day cycle. Call `airport.faa.get("GCT")` for Guthrie County, Iowa. Automatic lookup resolves GCT to Grand Canyon Bar Ten, Arizona, by IATA precedence. A retired IATA code can also fall through to an unrelated FAA facility. Use `airport.iata.get(code)` for airline itineraries.
+- Time zones are derived from coordinates using geo-tz 8.1.11, timezone-boundary-builder and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Xinjiang airports use Beijing time and Sukhumi uses Moscow time. Unknown overlaps stop generation for review.
+- Airline data remains the [OpenFlights snapshot](https://github.com/jpatokal/openflights/blob/5d623a6969a1adee7961cf1c9a8a212c4a784713/data/airlines.dat) from 2017. Treat its active flag as historical.
+- An unavailable city or code is an empty string. Unknown elevation is represented by zero for compatibility. Search covers the IATA index. Look up other identifiers directly.
 
-## Updating Data
+## Refreshing data
 
-To refresh data from the source:
+The Thursday workflow compares the effective FAA cycle and the latest international snapshot against the current build. It tests the new data and opens a review PR with identifier changes. An open refresh PR takes precedence. Publishing a new npm version remains a separate step.
 
-```bash
-pnpm build:data
+With Node 24, pnpm and Python 3.10 or later, run `pnpm install --frozen-lockfile` and then:
+
+```sh
+python3 scripts/refresh-faa.py
+pnpm build:data --refresh
+pnpm test:run
 pnpm build
 ```
 
+For a reproducible rebuild, pass the effective date from [the FAA manifest](scripts/faa-source.json) to the Python command and omit `--refresh`. The [other source revisions and checksums](scripts/sources.json) are pinned. The generator runs at build time. Lookups are offline.
+
+Compare two built checkout directories with `node scripts/benchmark.mjs ../baseline .`. The report includes median startup, first lookup, retained heap, search, hot lookups and compressed browser sizes. Published builds omit source maps.
+
 ## License
 
-MIT
-
-
-### US airport data
-
-FAA location identifiers, facility names and positions come from the [FAA NASR airport registry](https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/2026-11-26). Time zones are derived with geo-tz 8.1.11 from timezone-boundary-builder and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL 1.0. Regenerate the snapshot with `scripts/build-faa-airports.py` and the FAA APT_BASE.csv file. Automatic lookup keeps IATA and four-letter ICAO precedence. Codes containing digits use FAA data first, including local identifiers in the legacy ICAO column.
+MIT for the code. See the data sources above for data terms.
