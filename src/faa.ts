@@ -4,22 +4,23 @@ import type { Airport, ParseResult } from "./types.js";
 
 const byLid = new Map<string, Airport>();
 export const byFaaIcao = new Map<string, Airport>();
-for (const [lid, icao, name, city, latitude, longitude, elevation, timezone] of rows as [
-  string,
-  string,
-  string,
-  string,
-  number,
-  number,
-  number,
-  string,
-][]) {
+for (const [
+  lid,
+  icao,
+  name,
+  city,
+  latitude,
+  longitude,
+  elevation,
+  timezone,
+  country = "US",
+] of rows as [string, string, string, string, number, number, number, string, string?][]) {
   const data = {
     icao,
     iata: "",
     name,
     city,
-    country: "US",
+    country,
     latitude,
     longitude,
     elevation,

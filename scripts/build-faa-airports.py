@@ -20,8 +20,13 @@ with open(sys.argv[1], encoding="latin1", newline="") as source:
         lid = row["ARPT_ID"]
         assert re.fullmatch("[A-Z0-9]{3,4}", lid) and lid not in rows
         name = row["ARPT_NAME"].title().replace(" Fld", " Field")
+        name = re.sub(r"'S\b", "'s", name)
+        state = row["STATE_CODE"]
+        country = state if state in ("PR", "VI", "GU", "MP", "AS") else row["COUNTRY_CODE"]
+        if state in ("XL", "QM", "QW"):
+            country = "UM"
         rows[lid] = [row["ICAO_ID"], name, row["CITY"].title(), float(row["LAT_DECIMAL"]),
-                     float(row["LONG_DECIMAL"]), float(row["ELEV"])]
+                     float(row["LONG_DECIMAL"]), float(row["ELEV"]), country]
 zones = subprocess.check_output(["node", "-e", """
 const {find} = require("geo-tz");
 const rows = JSON.parse(require("fs").readFileSync(0, "utf8"));
@@ -32,7 +37,10 @@ console.log(JSON.stringify(rows.map(([, , , lat, lng]) => {
 })));
 """], input=json.dumps(list(rows.values())), text=True)
 for row, zone in zip(rows.values(), json.loads(zones), strict=True):
+    country = row.pop()
     row.append(zone)
+    if country != "US":
+        row.append(country)
 assert len(rows) > 19000
 with Path("src/data/faa.json").open("w") as output:
     output.write("[\n")

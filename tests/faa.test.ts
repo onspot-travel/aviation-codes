@@ -46,3 +46,17 @@ describe("FAA location identifiers", () => {
     expect(airport.parse("??")).toEqual({ ok: false });
   });
 });
+
+it.each([
+  ["SJU", "PR"],
+  ["GUM", "GU"],
+  ["PPG", "AS"],
+  ["STT", "VI"],
+  ["MDY", "UM"],
+])("keeps the ISO territory for %s", (code, country) => {
+  expect(airport.faa.get(code)?.country).toBe(country);
+});
+it("keeps possessives lowercase and O'Hare intact", () => {
+  expect(airport.faa.get("02ME")?.name).toBe("Nadeau's Airfield");
+  expect(airport.faa.get("ORD")?.name).toContain("O'Hare");
+});
