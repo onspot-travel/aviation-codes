@@ -1,0 +1,41 @@
+import rows from "./data/faa.json";
+import { faaCodes } from "./faa-codes.js";
+import type { Airport, ParseResult } from "./types.js";
+
+const byLid = new Map<string, Airport>();
+export const byFaaIcao = new Map<string, Airport>();
+for (const [lid, icao, name, city, latitude, longitude, elevation, timezone] of rows as [
+  string,
+  string,
+  string,
+  string,
+  number,
+  number,
+  number,
+  string,
+][]) {
+  const data = {
+    icao,
+    iata: "",
+    name,
+    city,
+    country: "US",
+    latitude,
+    longitude,
+    elevation,
+    timezone,
+  };
+  byLid.set(lid, data);
+  if (icao) byFaaIcao.set(icao, data);
+}
+
+export const faa = {
+  ...faaCodes,
+  get: (code: string) => byLid.get(code.toUpperCase()),
+  parse: (code: string): ParseResult<Airport> => {
+    const data = byLid.get(code.toUpperCase());
+    return data ? { ok: true, data } : { ok: false };
+  },
+  codes: () => [...byLid.keys()],
+  count: () => byLid.size,
+};

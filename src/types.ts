@@ -24,7 +24,7 @@ export type ICAOAirlineCode = string & { readonly __brand: "ICAOAirlineCode" };
 export type Airport = {
   /** IATA 3-letter code (may be empty for smaller airports) */
   iata: string;
-  /** ICAO 4-letter code */
+  /** ICAO 4-letter code, empty for FAA-only facilities */
   icao: string;
   /** Airport name */
   name: string;

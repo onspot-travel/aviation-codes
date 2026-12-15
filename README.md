@@ -9,7 +9,7 @@ Type-safe, tree-shakeable validation and lookup for IATA/ICAO airport and airlin
 ## Features
 
 - Elegant namespace API (`airport.is()`, `airline.get()`)
-- Auto-detection by code length (3-char IATA vs 4-char ICAO for airports)
+- Airport lookup tries IATA or ICAO first, then US FAA location identifiers
 - Tree-shakeable — import only what you need
 - ESM and CommonJS dual exports
 - Lightweight validation-only module (~50KB)
@@ -36,6 +36,11 @@ airport.is("LAX");      // true
 airport.is("KLAX");     // true
 airport.get("JFK");     // Airport data
 airport.get("KJFK");    // Airport data
+
+// FAA identifiers. Use the explicit namespace for ambiguous three-letter codes.
+airport.get("I68");             // Warren County/John Lane Field, America/New_York
+airport.faa.get("LL10");        // Naper Aero Club
+airport.faa.get("I68")?.icao;   // "" (no assigned ICAO code)
 
 // Explicit IATA
 airport.iata.is("LAX");           // true
@@ -199,3 +204,8 @@ pnpm build
 ## License
 
 MIT
+
+
+### US airport data
+
+FAA location identifiers, facility names and positions come from the [FAA NASR airport registry](https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/2026-11-26). Time zones are derived with geo-tz 8.1.11 from timezone-boundary-builder and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL 1.0. Regenerate the snapshot with `scripts/build-faa-airports.py` and the FAA APT_BASE.csv file. Existing IATA and ICAO lookups keep precedence in automatic mode.

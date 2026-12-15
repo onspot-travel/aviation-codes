@@ -4,6 +4,7 @@ import {
   validIataAirportCodes,
   validIcaoAirportCodes,
 } from "./data/airports.js";
+import { byFaaIcao, faa } from "./faa.js";
 import type { Airport, ParseResult } from "./types.js";
 
 // ─── IATA Namespace ─────────────────────────────────────────────────────────
@@ -34,69 +35,69 @@ const iata = {
 
 // ─── ICAO Namespace ─────────────────────────────────────────────────────────
 
+const icaoCodes = new Set([...validIcaoAirportCodes, ...byFaaIcao.keys()]);
 const icao = {
   /** Check if code matches ICAO format (4 letters, no database lookup) */
   isFormat: (code: string): boolean => /^[A-Z]{4}$/i.test(code),
 
   /** Check if code exists in database */
-  is: (code: string): boolean => validIcaoAirportCodes.has(code.toUpperCase()),
+  is: (code: string): boolean => icaoCodes.has(code.toUpperCase()),
 
   /** Get airport data or undefined */
-  get: (code: string): Airport | undefined => airportsByIcao[code.toUpperCase()],
+  get: (code: string): Airport | undefined =>
+    airportsByIcao[code.toUpperCase()] ?? byFaaIcao.get(code.toUpperCase()),
 
   /** Parse and validate, returning result object */
   parse: (code: string): ParseResult<Airport> => {
     const normalized = code.toUpperCase();
-    const data = airportsByIcao[normalized];
+    const data = airportsByIcao[normalized] ?? byFaaIcao.get(normalized);
     return data ? { ok: true, data } : { ok: false };
   },
 
   /** All ICAO codes */
-  codes: (): string[] => [...validIcaoAirportCodes],
+  codes: (): string[] => [...icaoCodes],
 
   /** Count of ICAO codes */
-  count: (): number => validIcaoAirportCodes.size,
+  count: (): number => icaoCodes.size,
 };
 
 // ─── Auto-detect Functions ──────────────────────────────────────────────────
 
 /**
- * Check if code is a valid airport (auto-detects IATA/ICAO by length)
+ * Check if code is a valid airport (IATA/ICAO first, then FAA)
  * @example
  * airport.is("LAX")   // true (IATA - 3 chars)
  * airport.is("KLAX")  // true (ICAO - 4 chars)
  */
 function is(code: string): boolean {
   const len = code.length;
-  if (len === 3) return iata.is(code);
-  if (len === 4) return icao.is(code);
+  if (len === 3) return iata.is(code) || faa.is(code);
+  if (len === 4) return icao.is(code) || faa.is(code);
   return false;
 }
 
 /**
- * Get airport data (auto-detects IATA/ICAO by length)
+ * Get airport data (IATA/ICAO first, then FAA)
  * @example
  * airport.get("LAX")   // Airport data
  * airport.get("KLAX")  // Airport data
  */
 function get(code: string): Airport | undefined {
   const len = code.length;
-  if (len === 3) return iata.get(code);
-  if (len === 4) return icao.get(code);
+  if (len === 3) return iata.get(code) ?? faa.get(code);
+  if (len === 4) return icao.get(code) ?? faa.get(code);
   return undefined;
 }
 
 /**
- * Parse and validate (auto-detects IATA/ICAO by length)
+ * Parse and validate (IATA/ICAO first, then FAA)
  * @example
  * const result = airport.parse("LAX");
  * if (result.ok) console.log(result.data.name);
  */
 function parse(code: string): ParseResult<Airport> {
-  const len = code.length;
-  if (len === 3) return iata.parse(code);
-  if (len === 4) return icao.parse(code);
-  return { ok: false };
+  const data = get(code);
+  return data ? { ok: true, data } : { ok: false };
 }
 
 /**
@@ -135,6 +136,7 @@ export const airport = {
   search,
   iata,
   icao,
+  faa,
 };
 
 export type { Airport } from "./types.js";
