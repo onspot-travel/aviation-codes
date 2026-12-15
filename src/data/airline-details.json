@@ -1,0 +1,2770 @@
+{
+  "ABX": {
+    "callsign": "ABEX",
+    "country": "US"
+  },
+  "AEE": {
+    "callsign": "AEGEAN",
+    "country": "GR"
+  },
+  "EIN": {
+    "callsign": "SHAMROCK",
+    "country": "IE"
+  },
+  "CFV": {
+    "callsign": "CALAFIA",
+    "country": "MX"
+  },
+  "EOK": {
+    "callsign": "AEROHANGUK",
+    "country": "KR"
+  },
+  "MNG": {
+    "callsign": "AERO MONGOLIA",
+    "country": "MN"
+  },
+  "AMP": {
+    "callsign": "ATSA",
+    "country": "PE"
+  },
+  "RVP": {
+    "callsign": "SEVAIR",
+    "country": "PT"
+  },
+  "AFL": {
+    "callsign": "AEROFLOT",
+    "country": "RU"
+  },
+  "GTV": {
+    "callsign": "GAVIOTA",
+    "country": "CU"
+  },
+  "AEZ": {
+    "callsign": "AEROITALIA",
+    "country": "IT"
+  },
+  "ARG": {
+    "callsign": "ARGENTINA",
+    "country": "AR"
+  },
+  "GLG": {
+    "callsign": "GALAPAGOS",
+    "country": "EC"
+  },
+  "XLK": {
+    "callsign": "SAFARILINK",
+    "country": "KE"
+  },
+  "NSO": {
+    "callsign": "SOSA",
+    "country": "HN"
+  },
+  "XAU": {
+    "callsign": "PEARL",
+    "country": "UG"
+  },
+  "BOX": {
+    "callsign": "GERMAN CARGO",
+    "country": "DE"
+  },
+  "AMX": {
+    "callsign": "AEROMEXICO",
+    "country": "MX"
+  },
+  "DAP": {
+    "callsign": "DAP",
+    "country": "CL"
+  },
+  "AFW": {
+    "callsign": "BLACKSTAR",
+    "country": "GH"
+  },
+  "AXK": {
+    "callsign": "EXPRESS JET",
+    "country": "KE"
+  },
+  "AAW": {
+    "callsign": "AFRIQIYAH",
+    "country": "LY"
+  },
+  "DAH": {
+    "callsign": "AIR ALGERIE",
+    "country": "DZ"
+  },
+  "MMD": {
+    "callsign": "MERMAID",
+    "country": "DK"
+  },
+  "ADY": {
+    "callsign": "NAWRAS",
+    "country": "AE"
+  },
+  "RBG": {
+    "callsign": "ARABIA EGYPT",
+    "country": "EG"
+  },
+  "MAC": {
+    "callsign": "ARABIA MAROC",
+    "country": "MA"
+  },
+  "ABY": {
+    "callsign": "ARABIA",
+    "country": "AE"
+  },
+  "AWQ": {
+    "callsign": "WAGON AIR",
+    "country": "ID"
+  },
+  "AXM": {
+    "callsign": "RED CAP",
+    "country": "MY"
+  },
+  "XAX": {
+    "callsign": "XANADU",
+    "country": "MY"
+  },
+  "KZR": {
+    "callsign": "ASTANALINE",
+    "country": "KZ"
+  },
+  "AWA": {
+    "callsign": "CAPELLA",
+    "country": "BD"
+  },
+  "AAE": {
+    "callsign": "EUROVIKING",
+    "country": "MT"
+  },
+  "ABD": {
+    "callsign": "ATLANTA",
+    "country": "IS"
+  },
+  "REU": {
+    "callsign": "REUNION",
+    "country": "FR"
+  },
+  "BTI": {
+    "callsign": "AIRBALTIC",
+    "country": "LV"
+  },
+  "ABB": {
+    "callsign": "AIR BELGIUM",
+    "country": "BE"
+  },
+  "BOT": {
+    "callsign": "BOTSWANA",
+    "country": "BW"
+  },
+  "VBW": {
+    "callsign": "BURKINA",
+    "country": "BF"
+  },
+  "ABL": {
+    "callsign": "AIR BUSAN",
+    "country": "KR"
+  },
+  "MSC": {
+    "callsign": "",
+    "country": "EG"
+  },
+  "TPC": {
+    "callsign": "AIRCAL",
+    "country": "FR"
+  },
+  "ACI": {
+    "callsign": "AIRCALIN",
+    "country": "FR"
+  },
+  "KHV": {
+    "callsign": "CAMBODIA AIR",
+    "country": "KH"
+  },
+  "ROU": {
+    "callsign": "ROUGE",
+    "country": "CA"
+  },
+  "ACA": {
+    "callsign": "AIR CANADA",
+    "country": "CA"
+  },
+  "FWI": {
+    "callsign": "FRENCH WEST",
+    "country": "FR"
+  },
+  "SNC": {
+    "callsign": "NIGHT CARGO",
+    "country": "US"
+  },
+  "CEY": {
+    "callsign": "CENTURYFLIGHT",
+    "country": "DO"
+  },
+  "CCA": {
+    "callsign": "AIR CHINA",
+    "country": "CN"
+  },
+  "DRC": {
+    "callsign": "LEO PARC",
+    "country": "CD"
+  },
+  "CCM": {
+    "callsign": "CORSICA",
+    "country": "FR"
+  },
+  "VRE": {
+    "callsign": "COTE D'IVOIRE",
+    "country": "CI"
+  },
+  "CRQ": {
+    "callsign": "CREE",
+    "country": "CA"
+  },
+  "DLA": {
+    "callsign": "DOLOMITI",
+    "country": "IT"
+  },
+  "AEA": {
+    "callsign": "EUROPA",
+    "country": "ES"
+  },
+  "AXE": {
+    "callsign": "GALILEO",
+    "country": "SK"
+  },
+  "WAF": {
+    "callsign": "FLAMENCO",
+    "country": "US"
+  },
+  "AFR": {
+    "callsign": "AIRFRANS",
+    "country": "FR"
+  },
+  "AGY": {
+    "callsign": "EGYPTIAN BIRD",
+    "country": "EG"
+  },
+  "GRL": {
+    "callsign": "GREENLAND",
+    "country": "DK"
+  },
+  "CGH": {
+    "callsign": "WELKIN",
+    "country": "CN"
+  },
+  "HFA": {
+    "callsign": "AIR HAIFA",
+    "country": "IL"
+  },
+  "AHK": {
+    "callsign": "AIR HONG KONG",
+    "country": "CN"
+  },
+  "AXB": {
+    "callsign": "EXPRESS INDIA",
+    "country": "IN"
+  },
+  "AIC": {
+    "callsign": "AIRINDIA",
+    "country": "IN"
+  },
+  "AIE": {
+    "callsign": "INUIT",
+    "country": "CA"
+  },
+  "AJX": {
+    "callsign": "AIR JAPAN",
+    "country": "JP"
+  },
+  "XAK": {
+    "callsign": "SUNEXPRESS",
+    "country": "KE"
+  },
+  "AKL": {
+    "callsign": "AIR KIRIBATI",
+    "country": "KI"
+  },
+  "KOR": {
+    "callsign": "AIR KORYO",
+    "country": "KP"
+  },
+  "TLR": {
+    "callsign": "AIR LIBYA",
+    "country": "LY"
+  },
+  "AMU": {
+    "callsign": "AIR MACAU",
+    "country": "CN"
+  },
+  "MAU": {
+    "callsign": "AIRMAURITIUS",
+    "country": "MU"
+  },
+  "MAR": {
+    "callsign": "HELLASMED",
+    "country": "GR"
+  },
+  "ANZ": {
+    "callsign": "NEW ZEALAND",
+    "country": "NZ"
+  },
+  "AKX": {
+    "callsign": "ALFA WING",
+    "country": "JP"
+  },
+  "ANG": {
+    "callsign": "NIUGINI",
+    "country": "PG"
+  },
+  "ANT": {
+    "callsign": "AIR NORTH",
+    "country": "CA"
+  },
+  "ANE": {
+    "callsign": "NOSTRU AIR",
+    "country": "ES"
+  },
+  "APK": {
+    "callsign": "PEACE BIRD",
+    "country": "NG"
+  },
+  "SPM": {
+    "callsign": "",
+    "country": "FR"
+  },
+  "SZN": {
+    "callsign": "SENSA",
+    "country": "SN"
+  },
+  "ASV": {
+    "callsign": "AIR SEOUL",
+    "country": "KR"
+  },
+  "ASL": {
+    "callsign": "AIR SERBIA",
+    "country": "RS"
+  },
+  "SEY": {
+    "callsign": "SEYCHELLES",
+    "country": "SC"
+  },
+  "THT": {
+    "callsign": "TAHITI AIRLINES",
+    "country": "FR"
+  },
+  "VTA": {
+    "callsign": "AIR TAHITI",
+    "country": "FR"
+  },
+  "ATC": {
+    "callsign": "TANZANIA",
+    "country": "TZ"
+  },
+  "TIN": {
+    "callsign": "TINDI",
+    "country": "CA"
+  },
+  "TSC": {
+    "callsign": "AIR TRANSAT",
+    "country": "CA"
+  },
+  "ATN": {
+    "callsign": "AIR TRANSPORT",
+    "country": "US"
+  },
+  "URG": {
+    "callsign": "URGA",
+    "country": "UA"
+  },
+  "AVN": {
+    "callsign": "AIR VAN",
+    "country": "VU"
+  },
+  "AWI": {
+    "callsign": "WISCONSIN",
+    "country": "US"
+  },
+  "AZW": {
+    "callsign": "AIR ZIMBABWE",
+    "country": "ZW"
+  },
+  "KTC": {
+    "callsign": "RED NAGA",
+    "country": "KH"
+  },
+  "ABQ": {
+    "callsign": "PAKBLUE",
+    "country": "PK"
+  },
+  "GJM": {
+    "callsign": "AIRHUB",
+    "country": "MT"
+  },
+  "LSJ": {
+    "callsign": "LIAISON",
+    "country": "CA"
+  },
+  "TYA": {
+    "callsign": "TAIMYR",
+    "country": "RU"
+  },
+  "ANO": {
+    "callsign": "TOPEND",
+    "country": "AU"
+  },
+  "SIF": {
+    "callsign": "AIR SIAL",
+    "country": "PK"
+  },
+  "PNX": {
+    "callsign": "SPINNER",
+    "country": "NL"
+  },
+  "TKJ": {
+    "callsign": "ANATOLIA",
+    "country": "TR"
+  },
+  "AKJ": {
+    "callsign": "AKASA AIR",
+    "country": "IN"
+  },
+  "ASA": {
+    "callsign": "ALASKA",
+    "country": "US"
+  },
+  "LAV": {
+    "callsign": "ALBASTAR",
+    "country": "ES"
+  },
+  "GAL": {
+    "callsign": "ERRANTE",
+    "country": "VE"
+  },
+  "ANA": {
+    "callsign": "ALL NIPPON",
+    "country": "JP"
+  },
+  "AAY": {
+    "callsign": "ALLEGIANT",
+    "country": "US"
+  },
+  "LLR": {
+    "callsign": "ALLIED",
+    "country": "IN"
+  },
+  "UTY": {
+    "callsign": "UNITY",
+    "country": "AU"
+  },
+  "LMU": {
+    "callsign": "ALMASRIA",
+    "country": "EG"
+  },
+  "AAH": {
+    "callsign": "ALOHA",
+    "country": "US"
+  },
+  "APP": {
+    "callsign": "ALPAVIA",
+    "country": "SI"
+  },
+  "AHX": {
+    "callsign": "AMAKUSA AIR",
+    "country": "JP"
+  },
+  "AIA": {
+    "callsign": "AMELIA",
+    "country": "FR"
+  },
+  "AAL": {
+    "callsign": "AMERICAN",
+    "country": "US"
+  },
+  "ENY": {
+    "callsign": "ENVOY",
+    "country": "US"
+  },
+  "AJT": {
+    "callsign": "AMERIJET",
+    "country": "US"
+  },
+  "ANS": {
+    "callsign": "AEROANDES",
+    "country": "AR"
+  },
+  "AXL": {
+    "callsign": "ANGUILLA",
+    "country": "GB"
+  },
+  "AWG": {
+    "callsign": "ANIMA WINGS",
+    "country": "RO"
+  },
+  "RIV": {
+    "callsign": "RIVIERA",
+    "country": "FR"
+  },
+  "DWI": {
+    "callsign": "DOMINICAN",
+    "country": "DO"
+  },
+  "RYA": {
+    "callsign": "RYAN AIR",
+    "country": "US"
+  },
+  "AFG": {
+    "callsign": "ARIANA",
+    "country": "AF"
+  },
+  "ARA": {
+    "callsign": "ARIK AIR",
+    "country": "NG"
+  },
+  "AIZ": {
+    "callsign": "ARKIA",
+    "country": "IL"
+  },
+  "AMW": {
+    "callsign": "",
+    "country": "AM"
+  },
+  "ARU": {
+    "callsign": "ARUBA",
+    "country": "NL"
+  },
+  "AAR": {
+    "callsign": "ASIANA",
+    "country": "KR"
+  },
+  "SKK": {
+    "callsign": "ASKY AIRLINE",
+    "country": "TG"
+  },
+  "TAY": {
+    "callsign": "QUALITY",
+    "country": "BE"
+  },
+  "ACP": {
+    "callsign": "ASTRAL CARGO",
+    "country": "KE"
+  },
+  "AAV": {
+    "callsign": "ASTRO-PHIL",
+    "country": "PH"
+  },
+  "TBZ": {
+    "callsign": "ATALAR AIR",
+    "country": "IR"
+  },
+  "FLI": {
+    "callsign": "FAROELINE",
+    "country": "DK"
+  },
+  "GTI": {
+    "callsign": "GIANT",
+    "country": "US"
+  },
+  "AUK": {
+    "callsign": "AURIC SERVICES",
+    "country": "TZ"
+  },
+  "AUR": {
+    "callsign": "AYLINE",
+    "country": "GB"
+  },
+  "AUA": {
+    "callsign": "AUSTRIAN",
+    "country": "AT"
+  },
+  "VXP": {
+    "callsign": "AVELO",
+    "country": "US"
+  },
+  "AVJ": {
+    "callsign": "ATOMIC",
+    "country": "KG"
+  },
+  "AVR": {
+    "callsign": "AVAEXPRESS",
+    "country": "CO"
+  },
+  "AVA": {
+    "callsign": "AVIANCA",
+    "country": "CO"
+  },
+  "VIT": {
+    "callsign": "AVIASTAR",
+    "country": "ID"
+  },
+  "TLK": {
+    "callsign": "STARLINK",
+    "country": "CA"
+  },
+  "MLH": {
+    "callsign": "SOUTH WIND",
+    "country": "MT"
+  },
+  "NVD": {
+    "callsign": "NORDVIND",
+    "country": "LT"
+  },
+  "ROI": {
+    "callsign": "AVIOR",
+    "country": "VE"
+  },
+  "AHY": {
+    "callsign": "AZAL",
+    "country": "AZ"
+  },
+  "AZO": {
+    "callsign": "AZIMUTH-DON",
+    "country": "RU"
+  },
+  "AZY": {
+    "callsign": "AZTEC WORLD",
+    "country": "US"
+  },
+  "CFE": {
+    "callsign": "FLYER",
+    "country": "GB"
+  },
+  "EFW": {
+    "callsign": "GRIFFIN",
+    "country": "GB"
+  },
+  "BHS": {
+    "callsign": "BAHAMAS",
+    "country": "BS"
+  },
+  "BAV": {
+    "callsign": "BAMBOO",
+    "country": "VN"
+  },
+  "BKP": {
+    "callsign": "BANGKOK AIR",
+    "country": "TH"
+  },
+  "BPS": {
+    "callsign": "BASE",
+    "country": "HU"
+  },
+  "BSX": {
+    "callsign": "BASSAKA",
+    "country": "KH"
+  },
+  "BTK": {
+    "callsign": "BATIK",
+    "country": "ID"
+  },
+  "BBL": {
+    "callsign": "IRON BIRD",
+    "country": "ID"
+  },
+  "BLS": {
+    "callsign": "BEARSKIN",
+    "country": "CA"
+  },
+  "BRU": {
+    "callsign": "BELARUS AVIA",
+    "country": "BY"
+  },
+  "BMJ": {
+    "callsign": "BEMIDJI",
+    "country": "US"
+  },
+  "BRG": {
+    "callsign": "BERING AIR",
+    "country": "US"
+  },
+  "BVT": {
+    "callsign": "BERJAYA",
+    "country": "MY"
+  },
+  "BMA": {
+    "callsign": "GOSLING",
+    "country": "BM"
+  },
+  "BGH": {
+    "callsign": "BALKAN HOLIDAYS",
+    "country": "BG"
+  },
+  "IBB": {
+    "callsign": "BINTER",
+    "country": "ES"
+  },
+  "BDA": {
+    "callsign": "BLUE DART",
+    "country": "IN"
+  },
+  "BBG": {
+    "callsign": "CANDIA BIRD",
+    "country": "GR"
+  },
+  "BTQ": {
+    "callsign": "BOUTIQUE",
+    "country": "US"
+  },
+  "BRX": {
+    "callsign": "BRAATHENS",
+    "country": "SE"
+  },
+  "BPC": {
+    "callsign": "BRASPRESS",
+    "country": "BR"
+  },
+  "MXY": {
+    "callsign": "MOXY",
+    "country": "US"
+  },
+  "BAW": {
+    "callsign": "SPEEDBIRD",
+    "country": "GB"
+  },
+  "BEL": {
+    "callsign": "BEELINE",
+    "country": "BE"
+  },
+  "BHA": {
+    "callsign": "BUDDHA AIR",
+    "country": "NP"
+  },
+  "LZB": {
+    "callsign": "FLYING BULGARIA",
+    "country": "BG"
+  },
+  "BUC": {
+    "callsign": "EUROCHARTER",
+    "country": "BG"
+  },
+  "BRQ": {
+    "callsign": "BURAQAIR",
+    "country": "LY"
+  },
+  "CXE": {
+    "callsign": "CAICOS",
+    "country": "GB"
+  },
+  "CAV": {
+    "callsign": "CALM AIR",
+    "country": "CA"
+  },
+  "CRC": {
+    "callsign": "CAMAIRCO",
+    "country": "CM"
+  },
+  "KME": {
+    "callsign": "GIANT IBIS",
+    "country": "KH"
+  },
+  "BYC": {
+    "callsign": "BAYON AIR",
+    "country": "KH"
+  },
+  "AKT": {
+    "callsign": "ARCTIC",
+    "country": "CA"
+  },
+  "CNF": {
+    "callsign": "CANARY",
+    "country": "ES"
+  },
+  "KAP": {
+    "callsign": "CAIR",
+    "country": "US"
+  },
+  "CJT": {
+    "callsign": "CARGOJET",
+    "country": "CA"
+  },
+  "CLX": {
+    "callsign": "CARGOLUX",
+    "country": "LU"
+  },
+  "BWA": {
+    "callsign": "CARIBBEAN AIRLINES",
+    "country": "TT"
+  },
+  "KRP": {
+    "callsign": "CARPATAIR",
+    "country": "RO"
+  },
+  "CPA": {
+    "callsign": "CATHAY",
+    "country": "CN"
+  },
+  "CAY": {
+    "callsign": "CAYMAN",
+    "country": "GB"
+  },
+  "CEB": {
+    "callsign": "CEBU AIR",
+    "country": "PH"
+  },
+  "CEL": {
+    "callsign": "CEIBA LINE",
+    "country": "GQ"
+  },
+  "KEM": {
+    "callsign": "CEMAIR",
+    "country": "ZA"
+  },
+  "GLR": {
+    "callsign": "GLACIER",
+    "country": "CA"
+  },
+  "CSW": {
+    "callsign": "EIGER",
+    "country": "CH"
+  },
+  "CLG": {
+    "callsign": "CHALLAIR",
+    "country": "FR"
+  },
+  "CHG": {
+    "callsign": "CHALLENGE",
+    "country": "BE"
+  },
+  "ICL": {
+    "callsign": "CAL",
+    "country": "IL"
+  },
+  "CGN": {
+    "callsign": "CHANG AN",
+    "country": "CN"
+  },
+  "CYP": {
+    "callsign": "CYPRUS",
+    "country": "CY"
+  },
+  "UEA": {
+    "callsign": "UNITED EAGLE",
+    "country": "CN"
+  },
+  "CAL": {
+    "callsign": "DYNASTY",
+    "country": "CN"
+  },
+  "CKK": {
+    "callsign": "CARGO KING",
+    "country": "CN"
+  },
+  "CES": {
+    "callsign": "CHINA EASTERN",
+    "country": "CN"
+  },
+  "HXA": {
+    "callsign": "CHINA EXPRESS",
+    "country": "CN"
+  },
+  "CYZ": {
+    "callsign": "CHINA POST",
+    "country": "CN"
+  },
+  "CSN": {
+    "callsign": "CHINA SOUTHERN",
+    "country": "CN"
+  },
+  "CUA": {
+    "callsign": "CHINA UNITED",
+    "country": "CN"
+  },
+  "CHB": {
+    "callsign": "WEST CHINA",
+    "country": "CN"
+  },
+  "CQN": {
+    "callsign": "CHONG QING",
+    "country": "CN"
+  },
+  "CIN": {
+    "callsign": "CINNAMON",
+    "country": "LK"
+  },
+  "CTV": {
+    "callsign": "SUPERGREEN",
+    "country": "ID"
+  },
+  "BCY": {
+    "callsign": "CITY-IRELAND",
+    "country": "IE"
+  },
+  "IAE": {
+    "callsign": "IRAERO",
+    "country": "RU"
+  },
+  "CSV": {
+    "callsign": "COASTAL TRAVEL",
+    "country": "TZ"
+  },
+  "WLN": {
+    "callsign": "WEST LINK",
+    "country": "NG"
+  },
+  "CGZ": {
+    "callsign": "COLORFUL",
+    "country": "CN"
+  },
+  "CXB": {
+    "callsign": "STARLUX",
+    "country": "NL"
+  },
+  "DBP": {
+    "callsign": "AFRICAN",
+    "country": "CD"
+  },
+  "CFG": {
+    "callsign": "CONDOR",
+    "country": "DE"
+  },
+  "COG": {
+    "callsign": "CONGO AIR",
+    "country": "CD"
+  },
+  "VCV": {
+    "callsign": "CONVIASA",
+    "country": "VE"
+  },
+  "CMP": {
+    "callsign": "COPA",
+    "country": "PA"
+  },
+  "CXI": {
+    "callsign": "TOURISTIC",
+    "country": "MT"
+  },
+  "CAI": {
+    "callsign": "CORENDON",
+    "country": "TR"
+  },
+  "CND": {
+    "callsign": "DUTCH CORENDON",
+    "country": "NL"
+  },
+  "CRL": {
+    "callsign": "CORSAIR",
+    "country": "FR"
+  },
+  "CRG": {
+    "callsign": "GREENAIR",
+    "country": "CR"
+  },
+  "CTN": {
+    "callsign": "CROATIA",
+    "country": "HR"
+  },
+  "CUB": {
+    "callsign": "CUBANA",
+    "country": "CU"
+  },
+  "DNA": {
+    "callsign": "DAN AIR",
+    "country": "RO"
+  },
+  "DNU": {
+    "callsign": "DANU",
+    "country": "LT"
+  },
+  "CBJ": {
+    "callsign": "CAPITAL JET",
+    "country": "CN"
+  },
+  "DAL": {
+    "callsign": "DELTA",
+    "country": "US"
+  },
+  "DCP": {
+    "callsign": "NILECAT",
+    "country": "KE"
+  },
+  "DHK": {
+    "callsign": "WORLD EXPRESS",
+    "country": "GB"
+  },
+  "OCN": {
+    "callsign": "OCEAN",
+    "country": "DE"
+  },
+  "DVR": {
+    "callsign": "DIVI AIR",
+    "country": "NL"
+  },
+  "EPA": {
+    "callsign": "DONGHAI AIR",
+    "country": "CN"
+  },
+  "DRK": {
+    "callsign": "ROYAL BHUTAN",
+    "country": "BT"
+  },
+  "EAL": {
+    "callsign": "EASTERN",
+    "country": "US"
+  },
+  "EGU": {
+    "callsign": "AFRICAN EAGLE",
+    "country": "UG"
+  },
+  "JTM": {
+    "callsign": "JET COAST",
+    "country": "US"
+  },
+  "ESR": {
+    "callsign": "EASTARJET",
+    "country": "KR"
+  },
+  "EJU": {
+    "callsign": "ALPINE",
+    "country": "AT"
+  },
+  "EZS": {
+    "callsign": "TOPSWISS",
+    "country": "CH"
+  },
+  "EZY": {
+    "callsign": "EASY",
+    "country": "GB"
+  },
+  "EDW": {
+    "callsign": "EDELWEISS",
+    "country": "CH"
+  },
+  "MSR": {
+    "callsign": "EGYPTAIR",
+    "country": "EG"
+  },
+  "ELY": {
+    "callsign": "ELAL",
+    "country": "IL"
+  },
+  "UAE": {
+    "callsign": "EMIRATES",
+    "country": "AE"
+  },
+  "EDV": {
+    "callsign": "ENDEAVOR",
+    "country": "US"
+  },
+  "ENT": {
+    "callsign": "ENTERAIR",
+    "country": "PL"
+  },
+  "EKA": {
+    "callsign": "EQUAFLIGHT",
+    "country": "CG"
+  },
+  "EQR": {
+    "callsign": "EQUATORIAL CONGO",
+    "country": "CG"
+  },
+  "ETR": {
+    "callsign": "ESTEL",
+    "country": "VE"
+  },
+  "SZL": {
+    "callsign": "ESWATINI",
+    "country": "SZ"
+  },
+  "ETH": {
+    "callsign": "ETHIOPIAN",
+    "country": "ET"
+  },
+  "ETD": {
+    "callsign": "ETIHAD",
+    "country": "AE"
+  },
+  "MMZ": {
+    "callsign": "EUROATLANTIC",
+    "country": "PT"
+  },
+  "FPO": {
+    "callsign": "FRENCH POST",
+    "country": "FR"
+  },
+  "EWG": {
+    "callsign": "EUROWINGS",
+    "country": "DE"
+  },
+  "EVA": {
+    "callsign": "EVA",
+    "country": "CN"
+  },
+  "VTS": {
+    "callsign": "EVERTS",
+    "country": "US"
+  },
+  "EWR": {
+    "callsign": "MAYOTTE AIR",
+    "country": "FR"
+  },
+  "XRC": {
+    "callsign": "TUNISIA CARGO",
+    "country": "TN"
+  },
+  "FAV": {
+    "callsign": "FAIRAVIA",
+    "country": "ZA"
+  },
+  "QFZ": {
+    "callsign": "FARS QESHM",
+    "country": "IR"
+  },
+  "FJW": {
+    "callsign": "ZIMBIRD",
+    "country": "ZW"
+  },
+  "FDR": {
+    "callsign": "FEDAIR",
+    "country": "ZA"
+  },
+  "FDX": {
+    "callsign": "FEDEX",
+    "country": "US"
+  },
+  "FXX": {
+    "callsign": "",
+    "country": "YE"
+  },
+  "FJI": {
+    "callsign": "FIJI",
+    "country": "FJ"
+  },
+  "FTR": {
+    "callsign": "FINISTAIR",
+    "country": "FR"
+  },
+  "FIN": {
+    "callsign": "FINNAIR",
+    "country": "FI"
+  },
+  "FLE": {
+    "callsign": "FLAIR",
+    "country": "CA"
+  },
+  "FXT": {
+    "callsign": "",
+    "country": "DK"
+  },
+  "FLB": {
+    "callsign": "ROSSIGNOL",
+    "country": "TD"
+  },
+  "FJL": {
+    "callsign": "OKAAB",
+    "country": "PK"
+  },
+  "FIA": {
+    "callsign": "FIA AIRLINES",
+    "country": "MD"
+  },
+  "VAW": {
+    "callsign": "SOFIA JET",
+    "country": "BG"
+  },
+  "FAD": {
+    "callsign": "ADEAL",
+    "country": "SA"
+  },
+  "QFF": {
+    "callsign": "",
+    "country": "YE"
+  },
+  "AYN": {
+    "callsign": "ARYSTAN",
+    "country": "KZ"
+  },
+  "FBA": {
+    "callsign": "IRAQ EXPRESS",
+    "country": "IQ"
+  },
+  "FDB": {
+    "callsign": "SKY DUBAI",
+    "country": "AE"
+  },
+  "FFM": {
+    "callsign": "FIREFLY",
+    "country": "MY"
+  },
+  "FLN": {
+    "callsign": "BRAVE",
+    "country": "NA"
+  },
+  "FIE": {
+    "callsign": "ARMRIDER",
+    "country": "AM"
+  },
+  "AUV": {
+    "callsign": "ASIA UNION",
+    "country": "UZ"
+  },
+  "MLA": {
+    "callsign": "MILE-AIR",
+    "country": "US"
+  },
+  "FHY": {
+    "callsign": "FREEBIRD AIR",
+    "country": "TR"
+  },
+  "FDT": {
+    "callsign": "FREEDOM EAGLE",
+    "country": "KE"
+  },
+  "FBU": {
+    "callsign": "FRENCH BEE",
+    "country": "FR"
+  },
+  "FFT": {
+    "callsign": "FRONTIER FLIGHT",
+    "country": "US"
+  },
+  "FDA": {
+    "callsign": "FUJI DREAM",
+    "country": "JP"
+  },
+  "FZA": {
+    "callsign": "STRAIT AIR",
+    "country": "CN"
+  },
+  "GIA": {
+    "callsign": "INDONESIA",
+    "country": "ID"
+  },
+  "GZP": {
+    "callsign": "GAZPROM",
+    "country": "RU"
+  },
+  "TGZ": {
+    "callsign": "TAMAZI",
+    "country": "GE"
+  },
+  "GER": {
+    "callsign": "GERMAN EAGLE",
+    "country": "DE"
+  },
+  "RLX": {
+    "callsign": "RELAX",
+    "country": "SK"
+  },
+  "GJS": {
+    "callsign": "LINDBERGH",
+    "country": "US"
+  },
+  "GDC": {
+    "callsign": "GRAND CHINA",
+    "country": "CN"
+  },
+  "GUN": {
+    "callsign": "HOOT",
+    "country": "US"
+  },
+  "HGB": {
+    "callsign": "GREATER BAY",
+    "country": "CN"
+  },
+  "GWG": {
+    "callsign": "GREEN AFRICA",
+    "country": "NG"
+  },
+  "CBG": {
+    "callsign": "GREEN CITY",
+    "country": "CN"
+  },
+  "GFA": {
+    "callsign": "GULF AIR",
+    "country": "BH"
+  },
+  "HHN": {
+    "callsign": "ROOSTER",
+    "country": "DE"
+  },
+  "CHH": {
+    "callsign": "HAINAN",
+    "country": "CN"
+  },
+  "HAL": {
+    "callsign": "HAWAIIAN",
+    "country": "US"
+  },
+  "HYY": {
+    "callsign": "HAYWAYS",
+    "country": "AM"
+  },
+  "HBH": {
+    "callsign": "HEBEI AIR",
+    "country": "CN"
+  },
+  "MCM": {
+    "callsign": "HELI AIR",
+    "country": "MC"
+  },
+  "HLI": {
+    "callsign": "HELI SAINT-TROPEZ",
+    "country": "FR"
+  },
+  "JBA": {
+    "callsign": "HELIJET",
+    "country": "CA"
+  },
+  "OAW": {
+    "callsign": "HELVETIC",
+    "country": "CH"
+  },
+  "HIM": {
+    "callsign": "HIMALAYA",
+    "country": "NP"
+  },
+  "HYS": {
+    "callsign": "SKY EUROPE",
+    "country": "RO"
+  },
+  "NTH": {
+    "callsign": "NORTH AIR",
+    "country": "JP"
+  },
+  "ADO": {
+    "callsign": "AIR DO",
+    "country": "JP"
+  },
+  "HES": {
+    "callsign": "HOLIDAY EUROPE",
+    "country": "BG"
+  },
+  "HKC": {
+    "callsign": "MASCOT",
+    "country": "CN"
+  },
+  "CRK": {
+    "callsign": "BAUHINIA",
+    "country": "CN"
+  },
+  "HKE": {
+    "callsign": "HONGKONG SHUTTLE",
+    "country": "CN"
+  },
+  "HPK": {
+    "callsign": "HOPSCOTCH AIR",
+    "country": "US"
+  },
+  "QXE": {
+    "callsign": "HORIZON AIR",
+    "country": "US"
+  },
+  "HUA": {
+    "callsign": "HUNGARY",
+    "country": "HU"
+  },
+  "MML": {
+    "callsign": "TRANS MONGOLIA",
+    "country": "MN"
+  },
+  "CSQ": {
+    "callsign": "CHASQUI",
+    "country": "US"
+  },
+  "IBS": {
+    "callsign": "IBEREXPRES",
+    "country": "ES"
+  },
+  "IBE": {
+    "callsign": "IBERIA",
+    "country": "ES"
+  },
+  "IBX": {
+    "callsign": "IBEX",
+    "country": "JP"
+  },
+  "IAN": {
+    "callsign": "IBOM",
+    "country": "NG"
+  },
+  "ICE": {
+    "callsign": "ICEAIR",
+    "country": "IS"
+  },
+  "IAR": {
+    "callsign": "ILIAMNA AIR",
+    "country": "US"
+  },
+  "IGO": {
+    "callsign": "IFLY",
+    "country": "IN"
+  },
+  "IWY": {
+    "callsign": "ISLANDWAYS",
+    "country": "GB"
+  },
+  "IRB": {
+    "callsign": "AIRTOUR",
+    "country": "IR"
+  },
+  "IRA": {
+    "callsign": "IRANAIR",
+    "country": "IR"
+  },
+  "IRC": {
+    "callsign": "ASEMAN",
+    "country": "IR"
+  },
+  "IAW": {
+    "callsign": "IRAQI",
+    "country": "IQ"
+  },
+  "ISR": {
+    "callsign": "ISRAIR",
+    "country": "IL"
+  },
+  "JMA": {
+    "callsign": "CHUI",
+    "country": "KE"
+  },
+  "JAC": {
+    "callsign": "COMMUTER",
+    "country": "JP"
+  },
+  "JAL": {
+    "callsign": "JAPANAIR",
+    "country": "JP"
+  },
+  "JTA": {
+    "callsign": "JAI OCEAN",
+    "country": "JP"
+  },
+  "JZR": {
+    "callsign": "JAZEERA",
+    "country": "KW"
+  },
+  "JZA": {
+    "callsign": "JAZZ",
+    "country": "CA"
+  },
+  "JJA": {
+    "callsign": "JEJU AIR",
+    "country": "KR"
+  },
+  "ECO": {
+    "callsign": "ECOJET",
+    "country": "BO"
+  },
+  "PJS": {
+    "callsign": "JETAVIATION",
+    "country": "CH"
+  },
+  "OPS": {
+    "callsign": "OPS-JET",
+    "country": "AE"
+  },
+  "EXS": {
+    "callsign": "CHANNEX",
+    "country": "GB"
+  },
+  "JBU": {
+    "callsign": "JETBLUE",
+    "country": "US"
+  },
+  "JAP": {
+    "callsign": "RED SMART",
+    "country": "PE"
+  },
+  "JJP": {
+    "callsign": "ORANGE LINER",
+    "country": "JP"
+  },
+  "PIC": {
+    "callsign": "PACIFIC AIRLINES",
+    "country": "VN"
+  },
+  "JST": {
+    "callsign": "JETSTAR",
+    "country": "AU"
+  },
+  "CJX": {
+    "callsign": "AIR CRANE",
+    "country": "CN"
+  },
+  "JNA": {
+    "callsign": "JIN AIR",
+    "country": "KR"
+  },
+  "JAV": {
+    "callsign": "JORDAN AVIATION",
+    "country": "JO"
+  },
+  "DKH": {
+    "callsign": "AIR JUNEYAO",
+    "country": "CN"
+  },
+  "CKS": {
+    "callsign": "CONNIE",
+    "country": "US"
+  },
+  "KMF": {
+    "callsign": "KAMGAR",
+    "country": "AF"
+  },
+  "AZV": {
+    "callsign": "AZUR AIR",
+    "country": "RU"
+  },
+  "KEN": {
+    "callsign": "KENMORE",
+    "country": "US"
+  },
+  "KBA": {
+    "callsign": "BOREK AIR",
+    "country": "CA"
+  },
+  "KQA": {
+    "callsign": "KENYA",
+    "country": "KE"
+  },
+  "KIS": {
+    "callsign": "KISH AIR",
+    "country": "IR"
+  },
+  "KLC": {
+    "callsign": "CITY",
+    "country": "NL"
+  },
+  "KMM": {
+    "callsign": "SKY KNIGHT",
+    "country": "MT"
+  },
+  "KMA": {
+    "callsign": "KOMI AVIA",
+    "country": "RU"
+  },
+  "KAL": {
+    "callsign": "KOREANAIR",
+    "country": "KR"
+  },
+  "SSJ": {
+    "callsign": "SIBERIAN SKY",
+    "country": "RU"
+  },
+  "KNA": {
+    "callsign": "KUNMING AIR",
+    "country": "CN"
+  },
+  "KAC": {
+    "callsign": "KUWAITI",
+    "country": "KW"
+  },
+  "LRC": {
+    "callsign": "LACSA",
+    "country": "CR"
+  },
+  "LXW": {
+    "callsign": "LANEXANG",
+    "country": "LA"
+  },
+  "LAO": {
+    "callsign": "LAO",
+    "country": "LA"
+  },
+  "LLL": {
+    "callsign": "LAVIE",
+    "country": "LA"
+  },
+  "LVL": {
+    "callsign": "DALI",
+    "country": "ES"
+  },
+  "GAO": {
+    "callsign": "SOAR",
+    "country": "AG"
+  },
+  "LAA": {
+    "callsign": "LIBAIR",
+    "country": "LY"
+  },
+  "LWA": {
+    "callsign": "LIBYAN WINGS",
+    "country": "LY"
+  },
+  "LER": {
+    "callsign": "LASER",
+    "country": "VE"
+  },
+  "TLM": {
+    "callsign": "MENTARI",
+    "country": "TH"
+  },
+  "LNI": {
+    "callsign": "LION INTER",
+    "country": "ID"
+  },
+  "LOG": {
+    "callsign": "LOGAN",
+    "country": "GB"
+  },
+  "SNG": {
+    "callsign": "SNOW EAGLE",
+    "country": "CN"
+  },
+  "LKE": {
+    "callsign": "LUCKY AIR",
+    "country": "CN"
+  },
+  "GEC": {
+    "callsign": "LUFTHANSA CARGO",
+    "country": "DE"
+  },
+  "LHX": {
+    "callsign": "CITYAIR",
+    "country": "DE"
+  },
+  "DLH": {
+    "callsign": "LUFTHANSA",
+    "country": "DE"
+  },
+  "LGL": {
+    "callsign": "LUXAIR",
+    "country": "LU"
+  },
+  "LWG": {
+    "callsign": "LUXWING",
+    "country": "MT"
+  },
+  "LYD": {
+    "callsign": "LYDDAIR",
+    "country": "GB"
+  },
+  "MGY": {
+    "callsign": "MADAGASCAR AIRLINES",
+    "country": "MG"
+  },
+  "MSJ": {
+    "callsign": "MAGNUM AIR",
+    "country": "PH"
+  },
+  "IRM": {
+    "callsign": "MAHAN AIR",
+    "country": "IR"
+  },
+  "MWI": {
+    "callsign": "MALAWIAN",
+    "country": "MW"
+  },
+  "MAS": {
+    "callsign": "MALAYSIAN",
+    "country": "MY"
+  },
+  "MAY": {
+    "callsign": "BLUE MED",
+    "country": "MT"
+  },
+  "MDA": {
+    "callsign": "MANDARIN",
+    "country": "CN"
+  },
+  "MYP": {
+    "callsign": "MANN ROYAL",
+    "country": "MM"
+  },
+  "MAV": {
+    "callsign": "SEA WING",
+    "country": "MV"
+  },
+  "MBU": {
+    "callsign": "MARABU",
+    "country": "EE"
+  },
+  "MPH": {
+    "callsign": "MARTINAIR",
+    "country": "NL"
+  },
+  "MAI": {
+    "callsign": "",
+    "country": "MR"
+  },
+  "NGL": {
+    "callsign": "MAXAIR NIGERIA",
+    "country": "NG"
+  },
+  "MYD": {
+    "callsign": "MYLAND",
+    "country": "BZ"
+  },
+  "MYI": {
+    "callsign": "MAYAIR",
+    "country": "MX"
+  },
+  "MNS": {
+    "callsign": "MEDSKY",
+    "country": "LY"
+  },
+  "ASH": {
+    "callsign": "AIR SHUTTLE",
+    "country": "US"
+  },
+  "TAX": {
+    "callsign": "EXPRESS WING",
+    "country": "TH"
+  },
+  "MHV": {
+    "callsign": "SNOWCAP",
+    "country": "DE"
+  },
+  "MGD": {
+    "callsign": "MIAMI AIR",
+    "country": "US"
+  },
+  "MEA": {
+    "callsign": "CEDAR JET",
+    "country": "LB"
+  },
+  "KBZ": {
+    "callsign": "JADE AIR",
+    "country": "MM"
+  },
+  "DRU": {
+    "callsign": "MIRNY",
+    "country": "RU"
+  },
+  "MHO": {
+    "callsign": "MAHALO",
+    "country": "US"
+  },
+  "MNE": {
+    "callsign": "MOUNT EAGLE",
+    "country": "ME"
+  },
+  "MNT": {
+    "callsign": "MONTSERRAT",
+    "country": "GB"
+  },
+  "MMA": {
+    "callsign": "MYANMAR",
+    "country": "MM"
+  },
+  "UBA": {
+    "callsign": "UNIONAIR",
+    "country": "MM"
+  },
+  "LKN": {
+    "callsign": "NAMAIR",
+    "country": "ID"
+  },
+  "KNE": {
+    "callsign": "FLYNAS",
+    "country": "SA"
+  },
+  "NCR": {
+    "callsign": "NATIONAL CARGO",
+    "country": "US"
+  },
+  "NAE": {
+    "callsign": "NATIONAL",
+    "country": "ET"
+  },
+  "NOS": {
+    "callsign": "MOONFLOWER",
+    "country": "IT"
+  },
+  "RNA": {
+    "callsign": "ROYAL NEPAL",
+    "country": "NP"
+  },
+  "NSS": {
+    "callsign": "NESMA CONNECT",
+    "country": "SA"
+  },
+  "NMA": {
+    "callsign": "NESMA",
+    "country": "EG"
+  },
+  "EJA": {
+    "callsign": "EXECJET",
+    "country": "US"
+  },
+  "NEA": {
+    "callsign": "NEW ENGLAND",
+    "country": "US"
+  },
+  "NIN": {
+    "callsign": "NIGER AIRLINES",
+    "country": "NE"
+  },
+  "NIA": {
+    "callsign": "NILE BIRD",
+    "country": "EG"
+  },
+  "NCA": {
+    "callsign": "NIPPON CARGO",
+    "country": "JP"
+  },
+  "NOK": {
+    "callsign": "NOK AIR",
+    "country": "TH"
+  },
+  "NRL": {
+    "callsign": "NOLINOR",
+    "country": "CA"
+  },
+  "NWS": {
+    "callsign": "NORDLAND",
+    "country": "RU"
+  },
+  "FCM": {
+    "callsign": "FINNCOMM",
+    "country": "FI"
+  },
+  "NBT": {
+    "callsign": "LONGSHIP",
+    "country": "NO"
+  },
+  "UBT": {
+    "callsign": "LONGBOAT",
+    "country": "GB"
+  },
+  "NFA": {
+    "callsign": "NORTH FLYING",
+    "country": "DK"
+  },
+  "NWL": {
+    "callsign": "NORTHWRIGHT",
+    "country": "CA"
+  },
+  "PLR": {
+    "callsign": "POLARIS",
+    "country": "CA"
+  },
+  "NOZ": {
+    "callsign": "NORDIC",
+    "country": "NO"
+  },
+  "NSZ": {
+    "callsign": "REDNOSE",
+    "country": "SE"
+  },
+  "LBT": {
+    "callsign": "NOUVELAIR",
+    "country": "TN"
+  },
+  "NOV": {
+    "callsign": "NOVANILE",
+    "country": "SD"
+  },
+  "NAI": {
+    "callsign": "NOVAIR",
+    "country": "AM"
+  },
+  "NVQ": {
+    "callsign": "NOVO AIR",
+    "country": "BD"
+  },
+  "HND": {
+    "callsign": "HINTERLAND",
+    "country": "AU"
+  },
+  "OKA": {
+    "callsign": "OKAYJET",
+    "country": "CN"
+  },
+  "OAL": {
+    "callsign": "OLYMPIC",
+    "country": "GR"
+  },
+  "OMA": {
+    "callsign": "OMAN AIR",
+    "country": "OM"
+  },
+  "OAE": {
+    "callsign": "OMNI-EXPRESS",
+    "country": "US"
+  },
+  "HGO": {
+    "callsign": "HAMPTON",
+    "country": "GB"
+  },
+  "ORC": {
+    "callsign": "ORIENTAL BRIDGE",
+    "country": "JP"
+  },
+  "RON": {
+    "callsign": "AIR NAURU",
+    "country": "NR"
+  },
+  "OLA": {
+    "callsign": "OVERLAND",
+    "country": "NG"
+  },
+  "PCO": {
+    "callsign": "PASCO",
+    "country": "CA"
+  },
+  "PVL": {
+    "callsign": "PROVINCIAL",
+    "country": "CA"
+  },
+  "PTA": {
+    "callsign": "PARATA AIR",
+    "country": "KR"
+  },
+  "PSC": {
+    "callsign": "PASCAN",
+    "country": "CA"
+  },
+  "PTW": {
+    "callsign": "PATTAYA",
+    "country": "TH"
+  },
+  "APJ": {
+    "callsign": "AIR PEACH",
+    "country": "JP"
+  },
+  "PGT": {
+    "callsign": "SUNTURK",
+    "country": "TR"
+  },
+  "PAS": {
+    "callsign": "PELITA",
+    "country": "ID"
+  },
+  "PEV": {
+    "callsign": "PEOPLES",
+    "country": "AT"
+  },
+  "PAL": {
+    "callsign": "PHILIPPINE",
+    "country": "PH"
+  },
+  "APG": {
+    "callsign": "COOL RED",
+    "country": "PH"
+  },
+  "PDT": {
+    "callsign": "PIEDMONT",
+    "country": "US"
+  },
+  "PUE": {
+    "callsign": "SPANISH",
+    "country": "ES"
+  },
+  "PBD": {
+    "callsign": "POBEDA",
+    "country": "RU"
+  },
+  "PAC": {
+    "callsign": "POLAR",
+    "country": "US"
+  },
+  "RKA": {
+    "callsign": "AIR SAKHA",
+    "country": "RU"
+  },
+  "POE": {
+    "callsign": "PORTER AIR",
+    "country": "CA"
+  },
+  "PGA": {
+    "callsign": "PORTUGALIA",
+    "country": "PT"
+  },
+  "MSA": {
+    "callsign": "MISTRAL WINGS",
+    "country": "IT"
+  },
+  "PRF": {
+    "callsign": "PRECISION AIR",
+    "country": "TZ"
+  },
+  "APZ": {
+    "callsign": "AIR PREMIA",
+    "country": "KR"
+  },
+  "PJZ": {
+    "callsign": "PRIMEJET",
+    "country": "CH"
+  },
+  "PFZ": {
+    "callsign": "PROFLIGHT-ZAMBIA",
+    "country": "ZM"
+  },
+  "JIA": {
+    "callsign": "BLUE STREAK",
+    "country": "US"
+  },
+  "PLM": {
+    "callsign": "PULLMAN",
+    "country": "ES"
+  },
+  "QNT": {
+    "callsign": "SHARQ",
+    "country": "UZ"
+  },
+  "QFA": {
+    "callsign": "QANTAS",
+    "country": "AU"
+  },
+  "QTR": {
+    "callsign": "QATARI",
+    "country": "QA"
+  },
+  "QSM": {
+    "callsign": "QESHM AIR",
+    "country": "IR"
+  },
+  "QDA": {
+    "callsign": "SKY LEGEND",
+    "country": "CN"
+  },
+  "RAN": {
+    "callsign": "RANO AIR",
+    "country": "NG"
+  },
+  "RMY": {
+    "callsign": "RAYA EXPRESS",
+    "country": "MY"
+  },
+  "RWZ": {
+    "callsign": "AIR RED",
+    "country": "RU"
+  },
+  "REG": {
+    "callsign": "REGIONAL SERVICES",
+    "country": "TZ"
+  },
+  "RXA": {
+    "callsign": "",
+    "country": "AU"
+  },
+  "RPA": {
+    "callsign": "BRICKYARD",
+    "country": "US"
+  },
+  "RXI": {
+    "callsign": "RIYADH AIR",
+    "country": "SA"
+  },
+  "SDM": {
+    "callsign": "ROSSIYA",
+    "country": "RU"
+  },
+  "RJD": {
+    "callsign": "ROTANA",
+    "country": "AE"
+  },
+  "RYL": {
+    "callsign": "DOUBLE GOLD",
+    "country": "PH"
+  },
+  "RAM": {
+    "callsign": "ROYALAIR MAROC",
+    "country": "MA"
+  },
+  "RBA": {
+    "callsign": "BRUNEI",
+    "country": "BN"
+  },
+  "RJA": {
+    "callsign": "JORDANIAN",
+    "country": "JO"
+  },
+  "RLH": {
+    "callsign": "SENDI",
+    "country": "CN"
+  },
+  "RLU": {
+    "callsign": "RUSLINE AIR",
+    "country": "RU"
+  },
+  "RUC": {
+    "callsign": "RUTACA",
+    "country": "VE"
+  },
+  "RWD": {
+    "callsign": "RWANDAIR",
+    "country": "RW"
+  },
+  "RUK": {
+    "callsign": "BLUE MAX",
+    "country": "GB"
+  },
+  "RYR": {
+    "callsign": "RYANAIR",
+    "country": "IE"
+  },
+  "SFR": {
+    "callsign": "CARGO",
+    "country": "ZA"
+  },
+  "SBU": {
+    "callsign": "BLACK FIN",
+    "country": "FR"
+  },
+  "OMS": {
+    "callsign": "MAZOON",
+    "country": "OM"
+  },
+  "LRS": {
+    "callsign": "",
+    "country": "CR"
+  },
+  "BDR": {
+    "callsign": "BADR AIR",
+    "country": "SD"
+  },
+  "SHU": {
+    "callsign": "AURORA",
+    "country": "RU"
+  },
+  "RZO": {
+    "callsign": "AIR AZORES",
+    "country": "PT"
+  },
+  "NSE": {
+    "callsign": "SATENA",
+    "country": "CO"
+  },
+  "SVA": {
+    "callsign": "SAUDIA",
+    "country": "SA"
+  },
+  "SAS": {
+    "callsign": "SCANDINAVIAN",
+    "country": "SE"
+  },
+  "VSV": {
+    "callsign": "VLASTA",
+    "country": "KZ"
+  },
+  "TGW": {
+    "callsign": "SCOOTER",
+    "country": "SG"
+  },
+  "SBS": {
+    "callsign": "SEABORNE",
+    "country": "US"
+  },
+  "SGD": {
+    "callsign": "AIR BLUE",
+    "country": "PH"
+  },
+  "SEP": {
+    "callsign": "SERENE",
+    "country": "PK"
+  },
+  "AND": {
+    "callsign": "SERVI ANDES",
+    "country": "PE"
+  },
+  "PSV": {
+    "callsign": "PROSERVICIOS",
+    "country": "DO"
+  },
+  "SSF": {
+    "callsign": "SEVERSTAL",
+    "country": "RU"
+  },
+  "CSS": {
+    "callsign": "SHUN FENG",
+    "country": "CN"
+  },
+  "CDG": {
+    "callsign": "SHANDONG",
+    "country": "CN"
+  },
+  "CSH": {
+    "callsign": "SHANGHAI AIR",
+    "country": "CN"
+  },
+  "CSZ": {
+    "callsign": "SHENZHEN AIR",
+    "country": "CN"
+  },
+  "SHS": {
+    "callsign": "SHIRAK",
+    "country": "AM"
+  },
+  "SHA": {
+    "callsign": "SHREE-AIR",
+    "country": "NP"
+  },
+  "CSC": {
+    "callsign": "SI CHUAN",
+    "country": "CN"
+  },
+  "AZQ": {
+    "callsign": "SILK LINE",
+    "country": "AZ"
+  },
+  "AZG": {
+    "callsign": "SILK WEST",
+    "country": "AZ"
+  },
+  "SIA": {
+    "callsign": "SINGAPORE",
+    "country": "SG"
+  },
+  "SKX": {
+    "callsign": "SKY PERU",
+    "country": "PE"
+  },
+  "SEH": {
+    "callsign": "AIR CRETE",
+    "country": "GR"
+  },
+  "KYE": {
+    "callsign": "SKY CUBE",
+    "country": "US"
+  },
+  "FML": {
+    "callsign": "EAGLE BIRD",
+    "country": "ML"
+  },
+  "SPD": {
+    "callsign": "SKY PRIME",
+    "country": "SA"
+  },
+  "IGA": {
+    "callsign": "IGUANA",
+    "country": "PL"
+  },
+  "SWM": {
+    "callsign": "SKY ANGKOR",
+    "country": "KH"
+  },
+  "SWU": {
+    "callsign": "SKYALPS",
+    "country": "IT"
+  },
+  "SKY": {
+    "callsign": "SKYMARK",
+    "country": "JP"
+  },
+  "SNJ": {
+    "callsign": "NEWSKY",
+    "country": "JP"
+  },
+  "SQP": {
+    "callsign": "SKYUP",
+    "country": "UA"
+  },
+  "SEU": {
+    "callsign": "SKY MALTA",
+    "country": "MT"
+  },
+  "SEW": {
+    "callsign": "SKYWARD EXPRESS",
+    "country": "KE"
+  },
+  "SKW": {
+    "callsign": "SKYWEST",
+    "country": "US"
+  },
+  "AUL": {
+    "callsign": "ARCHANGELSK AIR",
+    "country": "RU"
+  },
+  "TVL": {
+    "callsign": "TRAVEL SERVICE",
+    "country": "HU"
+  },
+  "TVP": {
+    "callsign": "JET TRAVEL",
+    "country": "PL"
+  },
+  "TVQ": {
+    "callsign": "SLOVAKTRAVEL",
+    "country": "SK"
+  },
+  "TVS": {
+    "callsign": "SKYTRAVEL",
+    "country": "CZ"
+  },
+  "SOL": {
+    "callsign": "SOLOMON",
+    "country": "SB"
+  },
+  "SMR": {
+    "callsign": "SOMON AIR",
+    "country": "TJ"
+  },
+  "LNK": {
+    "callsign": "LINK",
+    "country": "ZA"
+  },
+  "SAA": {
+    "callsign": "SPRINGBOK",
+    "country": "ZA"
+  },
+  "SOA": {
+    "callsign": "SOUTH AIRCHARTER",
+    "country": "BS"
+  },
+  "SWA": {
+    "callsign": "SOUTHWEST",
+    "country": "US"
+  },
+  "SEJ": {
+    "callsign": "SPICEJET",
+    "country": "IN"
+  },
+  "CQH": {
+    "callsign": "AIR SPRING",
+    "country": "CN"
+  },
+  "SJO": {
+    "callsign": "JEY SPRING",
+    "country": "JP"
+  },
+  "SRN": {
+    "callsign": "SPRINTAIR",
+    "country": "PL"
+  },
+  "ALK": {
+    "callsign": "SRILANKAN",
+    "country": "LK"
+  },
+  "SJY": {
+    "callsign": "SRIWIJAYA",
+    "country": "ID"
+  },
+  "SDG": {
+    "callsign": "HI STAR",
+    "country": "IN"
+  },
+  "SEK": {
+    "callsign": "EAST RIDER",
+    "country": "RO"
+  },
+  "SFJ": {
+    "callsign": "STARFLYER",
+    "country": "JP"
+  },
+  "SJX": {
+    "callsign": "STARWALKER",
+    "country": "CN"
+  },
+  "STP": {
+    "callsign": "SAOTOME AIRWAYS",
+    "country": "ST"
+  },
+  "SUD": {
+    "callsign": "SUDANAIR",
+    "country": "SD"
+  },
+  "XUM": {
+    "callsign": "AWESUMAIR",
+    "country": "KR"
+  },
+  "SUS": {
+    "callsign": "SUNSCAN",
+    "country": "DK"
+  },
+  "SCX": {
+    "callsign": "SUN COUNTRY",
+    "country": "US"
+  },
+  "SXS": {
+    "callsign": "",
+    "country": "TR"
+  },
+  "SPQ": {
+    "callsign": "SUN LUX",
+    "country": "VN"
+  },
+  "VKG": {
+    "callsign": "VIKING",
+    "country": "DK"
+  },
+  "SDR": {
+    "callsign": "SUNDAIR",
+    "country": "DE"
+  },
+  "KSZ": {
+    "callsign": "",
+    "country": "HT"
+  },
+  "YZR": {
+    "callsign": "YANGTZE RIVER",
+    "country": "CN"
+  },
+  "SJV": {
+    "callsign": "PROSPER",
+    "country": "ID"
+  },
+  "SLM": {
+    "callsign": "SURINAM",
+    "country": "SR"
+  },
+  "SWT": {
+    "callsign": "SWIFT",
+    "country": "ES"
+  },
+  "SWR": {
+    "callsign": "SWISS",
+    "country": "CH"
+  },
+  "AWU": {
+    "callsign": "SYLT AIR",
+    "country": "DE"
+  },
+  "SYR": {
+    "callsign": "SYRIANAIR",
+    "country": "SY"
+  },
+  "DTA": {
+    "callsign": "DTA",
+    "country": "AO"
+  },
+  "TCV": {
+    "callsign": "CABOVERDE",
+    "country": "CV"
+  },
+  "TWI": {
+    "callsign": "TAILWIND",
+    "country": "TR"
+  },
+  "TJK": {
+    "callsign": "TAJIKAIR",
+    "country": "TJ"
+  },
+  "TQN": {
+    "callsign": "TAQUAN",
+    "country": "US"
+  },
+  "TQQ": {
+    "callsign": "AVIATION TARCO",
+    "country": "SD"
+  },
+  "ROT": {
+    "callsign": "TAROM",
+    "country": "RO"
+  },
+  "BTN": {
+    "callsign": "BHUTAN AIR",
+    "country": "BT"
+  },
+  "ATM": {
+    "callsign": "AIRTAS",
+    "country": "AU"
+  },
+  "XLR": {
+    "callsign": "TEXEL",
+    "country": "BH"
+  },
+  "AIQ": {
+    "callsign": "THAI ASIA",
+    "country": "TH"
+  },
+  "THA": {
+    "callsign": "THAI",
+    "country": "TH"
+  },
+  "TVJ": {
+    "callsign": "THAIVIET JET",
+    "country": "TH"
+  },
+  "GCR": {
+    "callsign": "BO HAI",
+    "country": "CN"
+  },
+  "SRQ": {
+    "callsign": "BLUE JAY",
+    "country": "PH"
+  },
+  "TTW": {
+    "callsign": "SMART CAT",
+    "country": "CN"
+  },
+  "AWC": {
+    "callsign": "ZAP",
+    "country": "GB"
+  },
+  "TDR": {
+    "callsign": "TRADEAIR",
+    "country": "HR"
+  },
+  "GPD": {
+    "callsign": "GOODSPEED",
+    "country": "US"
+  },
+  "TSG": {
+    "callsign": "TRANS-AIR-CONGO",
+    "country": "CG"
+  },
+  "GTS": {
+    "callsign": "TRANSGROUP",
+    "country": "SN"
+  },
+  "TRA": {
+    "callsign": "TRANSAVIA",
+    "country": "NL"
+  },
+  "TVF": {
+    "callsign": "FRANCE SOLEIL",
+    "country": "FR"
+  },
+  "TNU": {
+    "callsign": "TRANSNUSA",
+    "country": "ID"
+  },
+  "TGN": {
+    "callsign": "TRIGANA",
+    "country": "ID"
+  },
+  "TOS": {
+    "callsign": "TROPISER",
+    "country": "BZ"
+  },
+  "TOM": {
+    "callsign": "TOMJET",
+    "country": "GB"
+  },
+  "BLX": {
+    "callsign": "BLUESCAN",
+    "country": "SE"
+  },
+  "TUI": {
+    "callsign": "TUI JET",
+    "country": "DE"
+  },
+  "TUX": {
+    "callsign": "TUNEXPRESS",
+    "country": "TN"
+  },
+  "TAR": {
+    "callsign": "TUNAIR",
+    "country": "TN"
+  },
+  "THY": {
+    "callsign": "TURKISH",
+    "country": "TR"
+  },
+  "TUA": {
+    "callsign": "TURKMENISTAN",
+    "country": "TM"
+  },
+  "CYF": {
+    "callsign": "TUS AIR",
+    "country": "CY"
+  },
+  "TJT": {
+    "callsign": "TWINJET",
+    "country": "FR"
+  },
+  "UGD": {
+    "callsign": "CRESTED",
+    "country": "UG"
+  },
+  "AUI": {
+    "callsign": "UKRAINE INTERNATIONAL",
+    "country": "UA"
+  },
+  "UIA": {
+    "callsign": "",
+    "country": "CN"
+  },
+  "UAL": {
+    "callsign": "UNITED",
+    "country": "US"
+  },
+  "NUA": {
+    "callsign": "UNITED NIGERIA",
+    "country": "NG"
+  },
+  "SVR": {
+    "callsign": "SVERDLOVSK AIR",
+    "country": "RU"
+  },
+  "UBG": {
+    "callsign": "BANGLASTAR",
+    "country": "BD"
+  },
+  "JUS": {
+    "callsign": "JET USA",
+    "country": "US"
+  },
+  "UTA": {
+    "callsign": "UTAIR",
+    "country": "RU"
+  },
+  "UTN": {
+    "callsign": "UT-UKRAINE",
+    "country": "UA"
+  },
+  "UZB": {
+    "callsign": "UZBEK",
+    "country": "UZ"
+  },
+  "FVJ": {
+    "callsign": "VALUEJET",
+    "country": "NG"
+  },
+  "VAA": {
+    "callsign": "EUROVAN",
+    "country": "CZ"
+  },
+  "SRY": {
+    "callsign": "STINGRAY",
+    "country": "US"
+  },
+  "VES": {
+    "callsign": "VIEQUES",
+    "country": "US"
+  },
+  "VJC": {
+    "callsign": "VIETJETAIR",
+    "country": "VN"
+  },
+  "HVN": {
+    "callsign": "VIET NAM AIRLINES",
+    "country": "VN"
+  },
+  "VAG": {
+    "callsign": "VIETRAVEL AIR",
+    "country": "VN"
+  },
+  "VQI": {
+    "callsign": "VILLA AIR",
+    "country": "MV"
+  },
+  "VIR": {
+    "callsign": "VIRGIN",
+    "country": "GB"
+  },
+  "VOZ": {
+    "callsign": "VELOCITY",
+    "country": "AU"
+  },
+  "VOC": {
+    "callsign": "COSTA RICAN",
+    "country": "CR"
+  },
+  "VOI": {
+    "callsign": "VOLARIS",
+    "country": "MX"
+  },
+  "VDA": {
+    "callsign": "VOLGA",
+    "country": "RU"
+  },
+  "VOE": {
+    "callsign": "VOLOTEA",
+    "country": "ES"
+  },
+  "VLG": {
+    "callsign": "VUELING",
+    "country": "ES"
+  },
+  "WAV": {
+    "callsign": "WARBELOW",
+    "country": "US"
+  },
+  "WSG": {
+    "callsign": "WASAYA",
+    "country": "CA"
+  },
+  "WST": {
+    "callsign": "WESTERN AIR",
+    "country": "BS"
+  },
+  "WGN": {
+    "callsign": "WESTERN GLOBAL",
+    "country": "US"
+  },
+  "WEN": {
+    "callsign": "ENCORE",
+    "country": "CA"
+  },
+  "WJA": {
+    "callsign": "WESTJET",
+    "country": "CA"
+  },
+  "WHT": {
+    "callsign": "WHITEJET",
+    "country": "PT"
+  },
+  "WRC": {
+    "callsign": "WIND ROSE",
+    "country": "UA"
+  },
+  "WZZ": {
+    "callsign": "WIZZAIR",
+    "country": "HU"
+  },
+  "WMT": {
+    "callsign": "WIZZ MALTA",
+    "country": "MT"
+  },
+  "WUK": {
+    "callsign": "WIZZ GO",
+    "country": "GB"
+  },
+  "WFL": {
+    "callsign": "BLUE WORLD",
+    "country": "ES"
+  },
+  "WPT": {
+    "callsign": "NEW BLUE",
+    "country": "PT"
+  },
+  "WCM": {
+    "callsign": "WORLD CARGO",
+    "country": "MY"
+  },
+  "WRF": {
+    "callsign": "WRIGHT FLYER",
+    "country": "US"
+  },
+  "XEJ": {
+    "callsign": "RED TAIL",
+    "country": "NG"
+  },
+  "CXA": {
+    "callsign": "XIAMEN AIR",
+    "country": "CN"
+  },
+  "SYL": {
+    "callsign": "AIR YAKUTIA",
+    "country": "RU"
+  },
+  "LLM": {
+    "callsign": "YAMAL",
+    "country": "RU"
+  },
+  "ANR": {
+    "callsign": "YANAIR",
+    "country": "UA"
+  },
+  "RTL": {
+    "callsign": "ROYAL BIRD",
+    "country": "MM"
+  },
+  "IYE": {
+    "callsign": "YEMENI",
+    "country": "YE"
+  },
+  "NYT": {
+    "callsign": "YETI AIRLINES",
+    "country": "NP"
+  },
+  "OTC": {
+    "callsign": "AIR TRAVEL",
+    "country": "CN"
+  },
+  "TUD": {
+    "callsign": "TUNDRA",
+    "country": "US"
+  },
+  "AZB": {
+    "callsign": "AIR ZAMBIA",
+    "country": "ZM"
+  },
+  "TAN": {
+    "callsign": "ZANAIR",
+    "country": "TZ"
+  },
+  "CDC": {
+    "callsign": "LOONG AIR",
+    "country": "CN"
+  },
+  "IMX": {
+    "callsign": "ZIMEX",
+    "country": "CH"
+  },
+  "TZP": {
+    "callsign": "ZIPPY",
+    "country": "JP"
+  }
+}

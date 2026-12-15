@@ -115,7 +115,7 @@ function parse(code: string): ParseResult<Airline> {
 function search(query: string, options: { limit?: number; activeOnly?: boolean } = {}): Airline[] {
   const { limit = 10, activeOnly = false } = options;
   const q = query.toLowerCase();
-  return airlinesByIata.search(limit, (a) => {
+  const matches = (a: Airline) => {
     if (activeOnly && !a.active) return false;
     return (
       a.name.toLowerCase().includes(q) ||
@@ -124,7 +124,11 @@ function search(query: string, options: { limit?: number; activeOnly?: boolean }
       a.iata.toLowerCase() === q ||
       a.icao.toLowerCase() === q
     );
-  });
+  };
+  const results = airlinesByIata.search(limit, matches);
+  if (results.length < limit)
+    results.push(...airlinesByIcao.search(limit - results.length, (a) => !a.iata && matches(a)));
+  return results;
 }
 
 // ─── Export ─────────────────────────────────────────────────────────────────

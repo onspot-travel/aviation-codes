@@ -56,7 +56,7 @@ export type Airline = {
   callsign: string;
   /** ISO 3166-1 alpha-2 country code (e.g., "US", "GB", "JP") */
   country: string;
-  /** Whether the airline is currently active */
+  /** Listed for the snapshot date in OpenTravelData. Not live operating status. */
   active: boolean;
 };
 

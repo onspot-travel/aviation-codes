@@ -1,6 +1,6 @@
 {
   "name": "aviation-codes",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Type-safe, tree-shakeable validation and lookup for IATA/ICAO airport and airline codes",
   "type": "module",
   "main": "./dist/index.cjs",

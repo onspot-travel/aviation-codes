@@ -51,3 +51,22 @@ for (const code of new Set([
 }
 console.log(`## Automatic lookup namespace changes (${switches.length})\n`);
 if (switches.length) console.log(`    ${switches.sort().join(", ")}`);
+
+for (const key of ["iata", "icao"]) {
+  const before = previous.airline[key];
+  const after = current.airline[key];
+  const added = after.codes().filter((c) => !before.is(c));
+  const removed = before.codes().filter((c) => !after.is(c));
+  const changed = after
+    .codes()
+    .filter((c) => before.is(c) && JSON.stringify(before.get(c)) !== JSON.stringify(after.get(c)));
+  console.log(`## Airline ${key.toUpperCase()} · ${after.count()} identifiers`);
+  for (const [label, codes] of [
+    ["Added", added],
+    ["Removed", removed],
+    ["Assignment or metadata changed", changed],
+  ]) {
+    console.log(`\n${label} (${codes.length})\n`);
+    if (codes.length) console.log(`    ${codes.join(" ")}`);
+  }
+}
