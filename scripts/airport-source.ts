@@ -4,6 +4,7 @@ import type { Airport } from "../src/types.js";
 const columns = [
   "type",
   "icao_code",
+  "gps_code",
   "iata_code",
   "name",
   "municipality",
@@ -22,10 +23,31 @@ function decimal(value: string, field: string, limit = Infinity): number {
   return n;
 }
 
+type PriorLocation = Pick<Airport, "country" | "latitude" | "longitude">;
+
+// The GPS field alone does not establish an ICAO assignment. Only keep a previous
+// assignment at the same active facility. US aliases come from FAA NASR.
+function priorCode(row: SourceRow, prior: ReadonlyMap<string, PriorLocation>) {
+  const code = row.gps_code;
+  const old = prior.get(code);
+  if (
+    !old ||
+    !/^[A-Z]{4}$/.test(code) ||
+    old.country !== row.iso_country ||
+    ["US", "PR", "VI", "GU", "AS", "MP", "UM"].includes(old.country)
+  )
+    return "";
+  return Math.abs(old.latitude - Number(row.latitude_deg)) <= 0.02 &&
+    Math.abs(old.longitude - Number(row.longitude_deg)) <= 0.02
+    ? code
+    : "";
+}
+
 // OurAirports publishes a nightly public-domain CSV. FAA identifiers have a separate source.
 export function processAirports(
   csv: string,
-  timezoneAt: (latitude: number, longitude: number) => string
+  timezoneAt: (latitude: number, longitude: number) => string,
+  prior: ReadonlyMap<string, PriorLocation> = new Map()
 ) {
   const byIata: Record<string, Airport> = {};
   const byIcao: Record<string, Airport> = {};
@@ -41,8 +63,8 @@ export function processAirports(
       return header;
     },
     on_record(row: SourceRow) {
-      // ident, local_code and gps_code are not evidence of an ICAO or IATA assignment.
-      const { iata_code: iata, icao_code: icao, name, iso_country: country } = row;
+      const { iata_code: iata, name, iso_country: country } = row;
+      const icao = row.icao_code || priorCode(row, prior);
       if (row.type === "closed" || (!iata && !icao)) return null;
       if (!row.type || !name.trim() || !/^[A-Z]{2}$/.test(country))
         throw new Error(`Invalid airport: ${icao || iata}`);

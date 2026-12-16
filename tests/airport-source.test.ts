@@ -74,3 +74,23 @@ describe("OurAirports import", () => {
     expect(() => processAirports(csv(airport), () => "Planet/Nowhere")).toThrow();
   });
 });
+
+it("requires corroborated GPS aliases and excludes closures, moves, reassignments and US guesses", () => {
+  const prior = new Map([
+    ["TEST", { country: "IN", latitude: 18.98, longitude: 73.07 }],
+    ["KZZZ", { country: "US", latitude: 18.98, longitude: 73.07 }],
+  ]);
+  const field = "small_airport,,,Test,,IN,18.98,73.07,100,TEST,TEST,";
+  expect(processAirports(csv(airport, field), zone, prior).byIcao.TEST?.name).toBe("Test");
+  for (const other of [
+    field.replace("small_airport", "closed"),
+    field.replace("18.98", "19.98"),
+    field.replace(",IN,", ",AU,"),
+    field.replace(",,,Test", ",ABCD,,Test"),
+    field.replaceAll("TEST", "KZZZ").replace(",IN,", ",US,"),
+  ]) {
+    const { icaoSet } = processAirports(csv(airport, other), zone, prior);
+    expect(icaoSet.has("TEST")).toBe(false);
+    expect(icaoSet.has("KZZZ")).toBe(false);
+  }
+});

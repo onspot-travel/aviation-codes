@@ -15,5 +15,9 @@
   "designators": {
     "url": "https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html",
     "sha256": "9f15de7484f4a8f3dc9bf6e085fdf8fa286fe992c47065cd183c0e79b8259f7b"
+  },
+  "historicalAirports": {
+    "revision": "e3bc6dedbcceb8b7b74248a00dcd6207254da6bd",
+    "sha256": "9387cdb38df5bd664da823f8ccb69fdd9b33a1888f5b7cca09c34a3cd9ff59f9"
   }
 }
