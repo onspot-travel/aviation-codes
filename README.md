@@ -69,7 +69,7 @@ airport.search("US", { limit: 5 });         // Limit results
 airport.iata.codes();   // All IATA codes
 airport.iata.count();   // 9051
 airport.icao.codes();   // All ICAO codes
-airport.icao.count();   // 12258
+airport.icao.count();   // 12260
 ```
 
 ### Airlines

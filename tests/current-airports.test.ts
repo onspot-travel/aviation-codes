@@ -35,6 +35,8 @@ it.each(["AWK", "MDY", "STT", "GSN"])("keeps matching US territory time zones fo
 });
 
 it.each([
+  ["ESSE", "Skå-Edeby", 59.3451, 17.740499, "Europe/Stockholm"],
+  ["ENAS", "Ny-Ålesund", 78.927498, 11.8743, "Arctic/Longyearbyen"],
   ["YPPF", "Parafield", -34.7933, 138.633, "Australia/Adelaide"],
   ["SBJD", "Jundiaí", -23.18086, -46.94392, "America/Sao_Paulo"],
 ] as const)("keeps %s available for daylight and timezone lookup", (code, name, lat, lon, timezone) => {

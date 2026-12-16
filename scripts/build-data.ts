@@ -103,13 +103,19 @@ async function international() {
     `https://raw.githubusercontent.com/jpatokal/openflights/${historical.revision}/data/airports.dat`,
     historical.sha256
   );
-  const prior = new Map();
+  // Correct only the historical country field. Current GPS, coordinates, country
+  // and facility status still have to match in priorCode.
+  const verifiedCountries = new Map([
+    ["ESSE", "SE"], // https://www.skaedebyflygfalt.se/
+    ["ENAS", "NO"], // https://www.luftfartstilsynet.no/en/aviation-market/flyplass/landing-sites/list-of-aerodromes
+  ]);
+  const prior = new Map<string, { country: string; latitude: number; longitude: number }>();
   for (const [, , , country, , code, lat, lon] of parse(old.text, {
     skip_empty_lines: true,
   }) as string[][]) {
     if (code && country && /^[A-Z]{4}$/.test(code))
       prior.set(code, {
-        country: getCountryCode(country),
+        country: verifiedCountries.get(code) ?? getCountryCode(country),
         latitude: Number(lat),
         longitude: Number(lon),
       });
