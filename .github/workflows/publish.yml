@@ -9,6 +9,10 @@ on:
         description: Existing stable release tag to retry (for example v0.2.0)
         required: true
         type: string
+      verify_only:
+        description: Check an existing upload without publishing (overrides dry_run)
+        type: boolean
+        default: false
       dry_run:
         description: Verify the archive without publishing
         type: boolean
@@ -92,6 +96,7 @@ jobs:
           if-no-files-found: error
 
   publish:
+    if: ${{ !inputs.verify_only }}
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -106,7 +111,7 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Publish through npm trusted publishing and verify registry integrity
+      - name: Publish through npm trusted publishing
         env:
           VERSION: ${{ needs.build.outputs.version }}
           INTEGRITY: ${{ needs.build.outputs.integrity }}
@@ -126,12 +131,38 @@ jobs:
             404) npm publish "$archive" --ignore-scripts --provenance --access public ;;
             *) echo "Registry returned HTTP $status" >&2; exit 1 ;;
           esac
-          for _ in {1..12}; do
-            if curl -fsS "$metadata" -o metadata.json; then
-              test "$(jq -er .dist.integrity metadata.json)" = "$INTEGRITY"
-              echo "Verified aviation-codes@$VERSION on npm" >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
-            sleep 5
+
+  verify:
+    needs: [build, publish]
+    if: >-
+      always() && !cancelled() && needs.build.result == 'success' &&
+      (inputs.verify_only || (!inputs.dry_run && needs.publish.result == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions: {}
+    steps:
+      - name: Confirm npm serves the tested tarball
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+          INTEGRITY: ${{ needs.build.outputs.integrity }}
+        run: |
+          registry=https://registry.npmjs.org/aviation-codes
+          deadline=$((SECONDS + 900))
+          while (( SECONDS < deadline )); do
+            status=$(curl --max-time 15 -sS -o metadata.json -w '%{http_code}' "$registry/$VERSION") || status=000
+            case "$status" in
+              200)
+                test "$(jq -er .dist.integrity metadata.json)" = "$INTEGRITY"
+                if curl --max-time 30 -fsS "$registry/-/aviation-codes-$VERSION.tgz" -o package.tgz; then
+                  test "sha512-$(openssl dgst -sha512 -binary package.tgz | openssl base64 -A)" = "$INTEGRITY"
+                  echo "Verified aviation-codes@$VERSION on npm" >> "$GITHUB_STEP_SUMMARY"
+                  exit 0
+                fi ;;
+              000|404|429|5??) ;;
+              *) echo "Registry returned HTTP $status" >&2; exit 1 ;;
+            esac
+            echo "Waiting for aviation-codes@$VERSION on npm ($status)"
+            sleep 15
           done
+          echo "::error::Registry did not serve the release within 15 minutes. Retry the verify job only."
           exit 1
