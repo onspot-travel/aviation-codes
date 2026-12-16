@@ -13,7 +13,7 @@ Type-safe, tree-shakeable validation and lookup for IATA/ICAO airport and airlin
 - Tree-shakeable — import only what you need
 - ESM and CommonJS dual exports
 - Validation-only module without airport or airline records
-- 9,000+ IATA, 11,500+ ICAO and 19,000+ FAA airport identifiers
+- 9,000+ IATA, 12,000+ ICAO and 19,000+ FAA airport identifiers
 - 1,000+ IATA and 5,900+ ICAO airline identifiers, including historical records
 
 ## Installation
@@ -69,7 +69,7 @@ airport.search("US", { limit: 5 });         // Limit results
 airport.iata.codes();   // All IATA codes
 airport.iata.count();   // 9051
 airport.icao.codes();   // All ICAO codes
-airport.icao.count();   // 11583
+airport.icao.count();   // 12258
 ```
 
 ### Airlines
@@ -192,7 +192,7 @@ type ParseResult<T> = { ok: true; data: T } | { ok: false };
 
 ## Data sources and compatibility
 
-- [OurAirports](https://ourairports.com/data/) publishes a nightly public-domain CSV. Only explicit IATA and ICAO fields from non-closed facilities enter those indexes. The import excludes GPS and local identifiers from the ICAO namespace. Codes may be reassigned or retired. For example, Chişinău uses RMO and LUKK.
+- [OurAirports](https://ourairports.com/data/) publishes a nightly public-domain CSV. We use explicit IATA and ICAO fields at non-closed facilities. Outside the US, when ICAO is blank we retain a prior [OpenFlights ICAO assignment](https://github.com/jpatokal/openflights/blob/e3bc6dedbcceb8b7b74248a00dcd6207254da6bd/data/airports.dat) only if the current GPS identifier and country agree and both coordinates are within 0.02° of the prior location. We use current facility metadata. Codes may be reassigned or retired. For example, Chişinău uses RMO and LUKK.
 - The [FAA NASR](https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/) registry supplies US location identifiers and published ICAO aliases on a 28-day cycle. Call `airport.faa.get("GCT")` for Guthrie County, Iowa. Automatic lookup resolves GCT to Grand Canyon Bar Ten, Arizona, by IATA precedence. A retired IATA code can also fall through to an unrelated FAA facility. Use `airport.iata.get(code)` for airline itineraries.
 - Time zones are derived from coordinates using geo-tz 8.1.11, timezone-boundary-builder and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Xinjiang airports use Beijing time and Sukhumi uses Moscow time. Unknown overlaps stop generation for review.
 - Airline names and assignments are adapted from [OpenTravelData contributors](https://github.com/opentraveldata/opentraveldata/blob/acf7edd527766d53ff5eb6a44f02a7be92608541/opentraveldata/optd_airlines.csv) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We filter by validity dates and operator type, normalize codes, and withhold unresolved shared IATA designators. We add callsigns and countries from [FAA JO 7340.2](https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html) when the ICAO identifier and operator name agree. Missing details are empty strings.

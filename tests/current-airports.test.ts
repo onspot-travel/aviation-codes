@@ -33,3 +33,18 @@ it.each(["AWK", "MDY", "STT", "GSN"])("keeps matching US territory time zones fo
   expect(point?.icao).toBeTruthy();
   expect(airport.icao.get(point?.icao ?? "")?.timezone).toBe(point?.timezone);
 });
+
+it.each([
+  ["YPPF", "Parafield", -34.7933, 138.633, "Australia/Adelaide"],
+  ["SBJD", "Jundiaí", -23.18086, -46.94392, "America/Sao_Paulo"],
+] as const)("keeps %s available for daylight and timezone lookup", (code, name, lat, lon, timezone) => {
+  expect(airport.icao.get(code)).toMatchObject({
+    icao: code,
+    name: expect.stringContaining(name),
+    latitude: expect.closeTo(lat, 3),
+    longitude: expect.closeTo(lon, 3),
+    timezone,
+  });
+  expect(validate.icao.is(code)).toBe(true);
+  expect(airport.get(code)).toEqual(airport.icao.get(code));
+});

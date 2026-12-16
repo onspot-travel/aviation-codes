@@ -98,20 +98,40 @@ async function snapshot(key: "airports" | "carriers", repo: string, path: string
 
 async function international() {
   const csv = await snapshot("airports", "davidmegginson/ourairports-data", "airports.csv");
-  const airports = processAirports(csv, (lat, lon) => {
-    const zones = find(lat, lon);
-    if (zones.length === 1) return zones[0] as string;
-    // Xinjiang airports use Beijing time. Sukhumi operates on Moscow time.
-    const pair = zones.sort().join(",");
-    if (pair === "Asia/Shanghai,Asia/Urumqi") return "Asia/Shanghai";
-    if (
-      pair === "Asia/Tbilisi,Europe/Moscow" &&
-      Math.abs(lat - 42.86) < 0.1 &&
-      Math.abs(lon - 41.13) < 0.1
-    )
-      return "Europe/Moscow";
-    throw new Error(`Review time zones at ${lat},${lon}: ${pair}`);
-  });
+  const historical = sources.historicalAirports;
+  const old = await download(
+    `https://raw.githubusercontent.com/jpatokal/openflights/${historical.revision}/data/airports.dat`,
+    historical.sha256
+  );
+  const prior = new Map();
+  for (const [, , , country, , code, lat, lon] of parse(old.text, {
+    skip_empty_lines: true,
+  }) as string[][]) {
+    if (code && country && /^[A-Z]{4}$/.test(code))
+      prior.set(code, {
+        country: getCountryCode(country),
+        latitude: Number(lat),
+        longitude: Number(lon),
+      });
+  }
+  const airports = processAirports(
+    csv,
+    (lat, lon) => {
+      const zones = find(lat, lon);
+      if (zones.length === 1) return zones[0] as string;
+      // Xinjiang airports use Beijing time. Sukhumi operates on Moscow time.
+      const pair = zones.sort().join(",");
+      if (pair === "Asia/Shanghai,Asia/Urumqi") return "Asia/Shanghai";
+      if (
+        pair === "Asia/Tbilisi,Europe/Moscow" &&
+        Math.abs(lat - 42.86) < 0.1 &&
+        Math.abs(lon - 41.13) < 0.1
+      )
+        return "Europe/Moscow";
+      throw new Error(`Review time zones at ${lat},${lon}: ${pair}`);
+    },
+    prior
+  );
   if (airports.iataSet.size < 9000 || airports.icaoSet.size < 10500)
     throw new Error("Unexpected airport coverage loss");
 
