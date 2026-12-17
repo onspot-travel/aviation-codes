@@ -1,7 +1,7 @@
 {
   "airports": {
-    "revision": "b7e947c592a80ece8706de53e3c7d892b201593e",
-    "sha256": "e6939b1ccde0e11bd577429408457b33a5cb874c51a09d78efebf0b3c6530fed"
+    "revision": "81d033370f5aaf2130c10bcfc39dd6637626d4f0",
+    "sha256": "b5fc2447cbf57fcf6ab90c8008ccfa7af33d0bd995d0cd0d17d0ab13e0fbb363"
   },
   "airlines": {
     "revision": "5d623a6969a1adee7961cf1c9a8a212c4a784713",
@@ -11,10 +11,10 @@
     "revision": "acf7edd527766d53ff5eb6a44f02a7be92608541",
     "sha256": "2714987c6818481b0dc433cb2bc8c31eb04900c4c88c5eeb8322ab113f7615b3"
   },
-  "asOf": "2026-12-15",
+  "asOf": "2026-12-17",
   "designators": {
     "url": "https://www.faa.gov/air_traffic/publications/atpubs/cnt_html/chap3_section_3.html",
-    "sha256": "9f15de7484f4a8f3dc9bf6e085fdf8fa286fe992c47065cd183c0e79b8259f7b"
+    "sha256": "88fe0786ee2b53092851892a4b6d63bb606c7adf8c27894b5c8af5f8640d037d"
   },
   "historicalAirports": {
     "revision": "e3bc6dedbcceb8b7b74248a00dcd6207254da6bd",
